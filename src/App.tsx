@@ -1274,7 +1274,8 @@ function paintBuilding(ctx: Ctx, b: Building) {
 type DecorType =
   | 'sign' | 'mailbox' | 'bed' | 'desk' | 'bookshelf' | 'tv' | 'sofa'
   | 'plant' | 'exhibit' | 'bench' | 'weights' | 'platform' | 'healmachine' | 'counter'
-  | 'plaque' | 'diploma' | 'fence' | 'flowers';
+  | 'plaque' | 'diploma' | 'fence' | 'flowers'
+  | 'fireplace' | 'arcade' | 'jukebox' | 'serverrack' | 'whiteboard' | 'coffee' | 'vending' | 'poster' | 'banner' | 'trophy';
 
 type Decor = {
   type: DecorType;
@@ -1293,6 +1294,16 @@ const DECOR_HINTS: Partial<Record<DecorType, string>> = {
   bookshelf: 'BROWSE: BOOKSHELF',
   tv: 'WATCH: TV',
   diploma: 'READ: DIPLOMA',
+  fireplace: 'LOOK: FIREPLACE',
+  arcade: 'PLAY: ARCADE',
+  jukebox: 'USE: JUKEBOX',
+  serverrack: 'CHECK: SERVERS',
+  whiteboard: 'READ: WHITEBOARD',
+  coffee: 'USE: COFFEE MACHINE',
+  vending: 'USE: VENDING MACHINE',
+  poster: 'READ: POSTER',
+  banner: 'READ: BANNER',
+  trophy: 'VIEW: TROPHIES',
 };
 
 // All decor is drawn in fine pixels from its tile's top-left; negative fy
@@ -1621,6 +1632,229 @@ function paintDecor(ctx: Ctx, d: Decor, kind: MapKind) {
         }
         break;
       }
+      case 'fireplace': {
+        // stone chimney breast rising into the wall, a wooden mantel with a
+        // candle, a dark firebox with logs (the flames themselves are animated
+        // in the DOM by MapFx), and a stone hearth
+        put(3, -28, 42, 64, '#78716c');
+        for (let r = 0; r < 8; r++) {
+          const by = -26 + r * 8;
+          for (let bx = (r % 2) * 7 + 4; bx < 44; bx += 14) put(bx, by, 12, 6, r % 3 === 0 ? '#a8a29e' : '#8f8a84');
+        }
+        put(0, -6, 48, 5, '#6b4423');
+        put(0, -6, 48, 1, '#a06c36');
+        put(0, -1, 48, 1, '#4a2e17');
+        put(8, -14, 4, 8, '#f8fafc'); // candle
+        put(9, -17, 2, 3, '#fbbf24');
+        put(34, -15, 8, 9, '#3f2d1e'); // little framed photo
+        put(35, -14, 6, 7, '#7dd3fc');
+        put(35, -10, 6, 3, '#4ade80');
+        put(10, 3, 28, 33, '#57534e');
+        put(12, 5, 24, 31, '#1c1917');
+        put(14, 3, 20, 2, '#1c1917');
+        put(14, 29, 20, 4, '#5b3a1e');
+        put(16, 27, 9, 3, '#78350f');
+        put(24, 28, 8, 3, '#6b4423');
+        put(4, 36, 40, 9, '#57534e');
+        put(4, 36, 40, 1, '#a8a29e');
+        put(4, 44, 40, 1, '#44403c');
+        break;
+      }
+      case 'arcade': {
+        // upright cabinet: marquee, a screen with a tiny platformer, joystick and buttons
+        put(6, -28, 36, 74, '#1e1b4b');
+        put(6, -28, 3, 74, '#312e81');
+        put(39, -28, 3, 74, '#0f0d2e');
+        put(8, -26, 32, 9, '#f472b6');
+        put(8, -26, 32, 1, '#f9a8d4');
+        put(11, -23, 26, 2, '#fde68a');
+        put(9, -15, 30, 25, '#0f172a');
+        put(11, -13, 26, 21, '#0b1020');
+        put(14, -10, 1, 1, '#ffffff');
+        put(30, -11, 1, 1, '#ffffff');
+        put(22, -8, 1, 1, '#c4b5fd');
+        put(11, 4, 26, 4, '#22c55e');
+        put(11, 4, 26, 1, '#86efac');
+        put(15, -2, 4, 6, '#fbbf24'); // hero
+        put(16, -1, 1, 1, '#0f172a');
+        put(29, 0, 5, 4, '#ef4444'); // a bug
+        put(24, -5, 6, 2, '#a16207'); // floating platform
+        put(7, 12, 34, 10, '#3730a3');
+        put(7, 12, 34, 2, '#4f46e5');
+        put(14, 7, 2, 7, '#e5e7eb');
+        put(13, 5, 4, 3, '#ef4444');
+        put(26, 15, 4, 3, '#ef4444');
+        put(32, 15, 4, 3, '#fbbf24');
+        put(21, 28, 6, 8, '#0f0d2e');
+        put(23, 30, 2, 4, '#fbbf24');
+        put(6, 45, 36, 2, 'rgba(0,0,0,0.25)');
+        break;
+      }
+      case 'jukebox': {
+        // arched cabinet with a neon tube, two spinning records, a grille and rainbow bands
+        put(13, -21, 22, 3, '#7c2d12');
+        put(9, -18, 30, 4, '#7c2d12');
+        put(6, -14, 36, 60, '#7c2d12');
+        put(13, -20, 22, 1, '#c2410c');
+        put(10, -16, 28, 2, '#f472b6');
+        put(9, -14, 2, 22, '#f472b6');
+        put(37, -14, 2, 22, '#f472b6');
+        put(12, -11, 24, 17, '#1e293b');
+        put(12, -11, 24, 1, '#e5e7eb');
+        put(14, -7, 9, 9, '#111827');
+        put(17, -4, 3, 3, '#fbbf24');
+        put(25, -7, 9, 9, '#111827');
+        put(28, -4, 3, 3, '#38bdf8');
+        put(12, 9, 24, 18, '#451a03');
+        for (let k = 0; k < 6; k++) put(12, 11 + k * 3, 24, 1, '#92400e');
+        put(10, 29, 28, 3, '#fbbf24');
+        put(10, 32, 28, 3, '#f97316');
+        put(10, 35, 28, 3, '#ef4444');
+        put(6, 41, 36, 5, '#451a03');
+        put(6, 45, 36, 2, 'rgba(0,0,0,0.25)');
+        break;
+      }
+      case 'serverrack': {
+        // tall rack of 1U servers with vents; the status LEDs blink in MapFx
+        put(5, -30, 38, 76, '#111827');
+        put(5, -30, 38, 2, '#374151');
+        put(5, -30, 2, 76, '#1f2937');
+        for (let u = 0; u < 7; u++) {
+          const uy = -26 + u * 10;
+          put(8, uy, 32, 8, '#1f2937');
+          put(8, uy, 32, 1, '#374151');
+          put(10, uy + 3, 14, 1, '#0b0f17');
+          put(10, uy + 5, 14, 1, '#0b0f17');
+          put(30, uy + 3, 3, 3, '#14532d');
+          put(35, uy + 3, 3, 3, '#14532d');
+        }
+        put(5, 45, 38, 2, 'rgba(0,0,0,0.3)');
+        break;
+      }
+      case 'whiteboard': {
+        // whiteboard on an easel with the FinFlow architecture sketched on it
+        put(10, 10, 3, 36, '#6b4423');
+        put(35, 10, 3, 36, '#6b4423');
+        put(23, 12, 2, 32, '#5b3a1e');
+        put(2, -22, 44, 34, '#9ca3af');
+        put(4, -20, 40, 30, '#f8fafc');
+        put(7, -17, 9, 6, '#38bdf8');
+        put(20, -17, 9, 6, '#f59e0b');
+        put(33, -17, 8, 6, '#22c55e');
+        put(16, -14, 4, 1, '#334155');
+        put(29, -14, 4, 1, '#334155');
+        put(24, -11, 1, 5, '#334155');
+        put(20, -6, 9, 6, '#a78bfa');
+        put(7, 1, 22, 1, '#64748b');
+        put(7, 4, 15, 1, '#64748b');
+        put(33, -4, 8, 1, '#ef4444');
+        put(32, -3, 1, 4, '#ef4444');
+        put(41, -3, 1, 4, '#ef4444');
+        put(33, 1, 8, 1, '#ef4444');
+        put(4, 10, 40, 2, '#9ca3af');
+        put(10, 8, 5, 2, '#ef4444');
+        put(17, 8, 5, 2, '#2563eb');
+        break;
+      }
+      case 'coffee': {
+        // espresso machine on a small counter; steam rises in MapFx
+        put(2, 18, 44, 28, '#57534e');
+        put(2, 18, 44, 3, '#a8a29e');
+        put(2, 44, 44, 2, '#292524');
+        put(10, -8, 26, 26, '#1f2937');
+        put(10, -8, 26, 2, '#4b5563');
+        put(13, -5, 12, 6, '#0f172a');
+        put(14, -4, 7, 2, '#22d3ee');
+        put(28, -4, 4, 2, '#ef4444');
+        put(28, -1, 4, 2, '#22c55e');
+        put(19, 4, 8, 3, '#9ca3af');
+        put(19, 9, 8, 9, '#f8fafc');
+        put(20, 9, 6, 2, '#78350f');
+        put(27, 11, 2, 4, '#f8fafc');
+        break;
+      }
+      case 'vending': {
+        // vending machine with rows of cans, a selector panel and a lit logo
+        put(5, -28, 38, 74, '#2563eb');
+        put(5, -28, 38, 3, '#3b82f6');
+        put(39, -28, 4, 74, '#1d4ed8');
+        put(8, -24, 24, 40, '#0f172a');
+        const cans = ['#ef4444', '#22c55e', '#fbbf24', '#f472b6'];
+        for (let k = 0; k < 4; k++) {
+          const sy = -22 + k * 10;
+          for (let c = 0; c < 4; c++) {
+            const cc = cans[(c + k) % cans.length];
+            put(10 + c * 5, sy, 4, 7, cc);
+            put(10 + c * 5, sy, 1, 7, shade(cc, 0.3));
+          }
+          put(8, sy + 8, 24, 1, '#334155');
+        }
+        put(33, -22, 7, 16, '#1e3a8a');
+        for (let k = 0; k < 3; k++) put(34, -20 + k * 4, 5, 2, '#fbbf24');
+        put(35, -4, 3, 5, '#0f172a');
+        put(10, 22, 20, 8, '#0f172a');
+        put(9, 34, 30, 6, '#ef4444');
+        put(12, 36, 24, 2, '#fee2e2');
+        put(5, 45, 38, 2, 'rgba(0,0,0,0.25)');
+        break;
+      }
+      case 'poster': {
+        // taped wall poster: red header with a white cross, text lines
+        put(9, -6, 30, 40, '#fef3c7');
+        put(9, -6, 30, 1, '#fde68a');
+        put(11, -3, 26, 9, '#ef4444');
+        put(22, -2, 4, 7, '#ffffff');
+        put(20, 0, 8, 3, '#ffffff');
+        for (let k = 0; k < 5; k++) put(12, 10 + k * 4, 24 - (k % 2) * 7, 1, '#78716c');
+        put(8, -7, 5, 3, '#e5e7eb');
+        put(35, -7, 5, 3, '#e5e7eb');
+        break;
+      }
+      case 'banner': {
+        // hanging pennant on a brass rod, notched bottom, white emblem
+        const col = d.color ?? '#3b82f6';
+        put(8, -10, 32, 3, '#a16207');
+        put(8, -10, 32, 1, '#fde68a');
+        put(12, -7, 24, 42, col);
+        put(12, -7, 2, 42, shade(col, 0.25));
+        put(34, -7, 2, 42, shade(col, -0.25));
+        put(12, 35, 9, 5, col);
+        put(27, 35, 9, 5, col);
+        put(18, 2, 12, 12, '#f8fafc');
+        put(20, 4, 8, 8, shade(col, -0.15));
+        put(23, 5, 2, 6, '#f8fafc');
+        put(21, 7, 6, 2, '#f8fafc');
+        break;
+      }
+      case 'trophy': {
+        // glass trophy case: gold and silver cups, a medal, a glare stripe
+        put(3, -22, 42, 68, '#6b4423');
+        put(3, -22, 42, 2, '#a06c36');
+        put(6, -19, 36, 40, '#bae6fd');
+        put(6, -1, 36, 2, '#8a5a2b');
+        put(10, -14, 9, 7, '#fbbf24');
+        put(8, -13, 2, 4, '#fbbf24');
+        put(19, -13, 2, 4, '#fbbf24');
+        put(13, -7, 3, 4, '#d97706');
+        put(11, -3, 7, 2, '#92400e');
+        put(27, -12, 8, 6, '#e5e7eb');
+        put(30, -6, 2, 3, '#9ca3af');
+        put(28, -3, 6, 2, '#6b7280');
+        put(11, 6, 6, 6, '#fbbf24');
+        put(13, 8, 2, 2, '#fde68a');
+        put(11, 12, 2, 5, '#ef4444');
+        put(15, 12, 2, 5, '#2563eb');
+        put(25, 9, 12, 8, '#e5e7eb');
+        put(27, 11, 8, 1, '#9ca3af');
+        put(27, 14, 6, 1, '#9ca3af');
+        put(8, -17, 2, 36, '#e0f2fe');
+        put(6, 23, 36, 21, '#8a5a2b');
+        put(24, 23, 1, 21, '#5b3a1e');
+        put(21, 32, 2, 3, '#fbbf24');
+        put(25, 32, 2, 3, '#fbbf24');
+        put(3, 45, 42, 2, 'rgba(0,0,0,0.25)');
+        break;
+      }
     }
   });
   void kind;
@@ -1781,6 +2015,9 @@ const MAPS: Record<string, GameMap> = {
       { type: 'tv', x: 2, y: 5, solid: true, dialogueId: 'tv' },
       { type: 'sofa', x: 2, y: 6, solid: true, dialogueId: 'sofa' },
       { type: 'plant', x: 9, y: 8, solid: true, dialogueId: 'plant' },
+      { type: 'fireplace', x: 5, y: 2, solid: true, dialogueId: 'fireplace' },
+      { type: 'arcade', x: 9, y: 2, solid: true, dialogueId: 'arcade' },
+      { type: 'jukebox', x: 9, y: 5, solid: true, dialogueId: 'jukebox' },
     ],
     npcs: [],
     warps: [{ x: 5, y: 9, toMap: 'town', toX: 9, toY: 20, facing: 'down' }],
@@ -1808,6 +2045,9 @@ const MAPS: Record<string, GameMap> = {
       { type: 'platform', x: 7, y: 2 },
       { type: 'weights', x: 1, y: 2, solid: true, dialogueId: 'weights' },
       { type: 'weights', x: 13, y: 2, solid: true, dialogueId: 'weights' },
+      { type: 'banner', x: 3, y: 1, color: '#3b82f6', dialogueId: 'banner' },
+      { type: 'banner', x: 11, y: 1, color: '#a78bfa', dialogueId: 'banner' },
+      { type: 'trophy', x: 13, y: 8, solid: true, dialogueId: 'trophy' },
     ],
     npcs: [
       { id: 'leader', name: 'GYM LEADER', palette: 'leader', x: 7, y: 2, facing: 'down', important: true, dialogueId: 'npc_leader_done', trainer: 'leader' },
@@ -1863,6 +2103,10 @@ const MAPS: Record<string, GameMap> = {
       })),
       { type: 'plant', x: 1, y: CAREER_H - 2, solid: true, dialogueId: 'plant' },
       { type: 'plant', x: CAREER_W - 2, y: CAREER_H - 2, solid: true, dialogueId: 'plant' },
+      { type: 'serverrack', x: 1, y: 2, solid: true, dialogueId: 'serverrack' },
+      { type: 'serverrack', x: CAREER_W - 2, y: 2, solid: true, dialogueId: 'serverrack' },
+      { type: 'whiteboard', x: 2, y: 5, solid: true, dialogueId: 'whiteboard' },
+      { type: 'coffee', x: CAREER_W - 2, y: 6, solid: true, dialogueId: 'coffee' },
     ],
     npcs: [
       { id: 'mentor', name: 'MENTOR', palette: 'mentor', x: CAREER_W - 3, y: 5, facing: 'left', wander: { r: 1 }, important: true, dialogueId: 'npc_mentor' },
@@ -1891,6 +2135,11 @@ const MAPS: Record<string, GameMap> = {
       { type: 'healmachine', x: 5, y: 2, solid: true },
       { type: 'plant', x: 1, y: 7, solid: true, dialogueId: 'plant' },
       { type: 'plant', x: 9, y: 7, solid: true, dialogueId: 'plant' },
+      { type: 'vending', x: 1, y: 2, solid: true, dialogueId: 'vending' },
+      { type: 'poster', x: 3, y: 1, dialogueId: 'poster' },
+      { type: 'poster', x: 7, y: 1, dialogueId: 'poster' },
+      { type: 'bench', x: 8, y: 5, solid: true },
+      { type: 'bench', x: 2, y: 5, solid: true },
     ],
     npcs: [{ id: 'nurse', name: 'NURSE', palette: 'nurse', x: 5, y: 3, facing: 'down', important: true, dialogueId: 'npc_nurse' }],
     warps: [{ x: 5, y: 8, toMap: 'town', toX: 18, toY: 10, facing: 'down' }],
@@ -2044,7 +2293,7 @@ if (import.meta.env.DEV) {
    § 6 — DIALOGUE CONTENT (generated from portfolioData)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type DialogueAction = { label: string; href?: string; grantBadge?: string; heal?: boolean; startTrainer?: string };
+type DialogueAction = { label: string; href?: string; grantBadge?: string; heal?: boolean; startTrainer?: string; music?: MusicTrack };
 type DialogueSpec = { speaker: string; pages: string[]; actions?: DialogueAction[] };
 
 function paginate(text: string, max = 96): string[] {
@@ -2296,6 +2545,76 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
     sofa: () => ({ speaker: 'SOFA', pages: ['A comfy spot for debugging marathons. The cushions have permanent dents.'] }),
     bed: () => ({ speaker: 'BED', pages: ['Neatly made. Good sleep, clean code — the two pillars of reliability.'] }),
     plant: () => ({ speaker: 'PLANT', pages: ['It is thriving. Somebody here clearly keeps things alive in production.'] }),
+    fireplace: () => ({
+      speaker: 'FIREPLACE',
+      pages: [
+        'The fire crackles. Warm enough to thaw a frozen deploy pipeline.',
+        'On the mantel: a framed screenshot of an all-green CI run. A reminder of what good looks like.',
+      ],
+    }),
+    arcade: () => {
+      const runner = d.projects.find((p) => p.title === 'Platform Runner');
+      return {
+        speaker: 'ARCADE',
+        pages: [
+          'A retro cabinet running PLATFORM RUNNER, the Android game built in Unity with C#.',
+          'Game dev started with an internship at TaleWorlds Entertainment. This whole town is drawn on a canvas from string matrices: no image files.',
+          `HIGH SCORE: ${d.name.split(' ')[0].toUpperCase()} — 999,999. Suspiciously round.`,
+        ],
+        actions: runner?.github ? [{ label: 'VIEW ON GITHUB', href: runner.github }, { label: 'BACK' }] : undefined,
+      };
+    },
+    jukebox: () => ({
+      speaker: 'JUKEBOX',
+      pages: ['A glowing jukebox full of original chiptunes. Pick a record!'],
+      actions: (['home', 'overworld', 'gallery', 'route', 'gym', 'heal'] as MusicTrack[]).map((m) => ({ label: MUSIC_TRACKS[m].name, music: m })),
+    }),
+    serverrack: () => ({
+      speaker: 'SERVER RACK',
+      pages: [
+        'A small Kubernetes cluster hums along. Every status light is green: all pods healthy.',
+        'A sticky note on the door: "Retries with backoff. Idempotency keys. Dead-letter queues. Then sleep well."',
+      ],
+    }),
+    whiteboard: () => {
+      const ff = d.projects.find((p) => p.title === 'FinFlow Engine');
+      return {
+        speaker: 'WHITEBOARD',
+        pages: [
+          'An architecture sketch: API -> KAFKA -> LEDGER, with a FRAUD box hanging off the side.',
+          'It is FinFlow Engine: payment sagas with compensation, a transactional outbox and 8 automated reconciliation checks.',
+          'Underlined twice: "~2,320 tests. 16 ms p95 at 100 concurrent users."',
+        ],
+        actions: ff?.github ? [{ label: 'VIEW ON GITHUB', href: ff.github }, { label: 'BACK' }] : undefined,
+      };
+    },
+    coffee: () => ({
+      speaker: 'COFFEE MACHINE',
+      pages: ['Fresh espresso. The display reads: "CUPS SERVED: 2,320 — one per test."'],
+    }),
+    vending: () => ({
+      speaker: 'VENDING MACHINE',
+      pages: [
+        'On offer: HOTFIX COLA, ROLLBACK SODA and a suspicious can labelled "WORKS ON MY MACHINE".',
+        'You buy a ROLLBACK SODA. Refreshing, like reverting to the last good release.',
+      ],
+    }),
+    poster: () => ({
+      speaker: 'POSTER',
+      pages: ['"PREVENTION BEATS CURE: write the test first, then the fix." — The Heal Center Board of Health'],
+    }),
+    banner: () => ({
+      speaker: 'GYM BANNER',
+      pages: ['The SKILLS GYM teaches five schools: BACKEND · DEVOPS · DATA · FRONTEND · AI.'],
+    }),
+    trophy: () => ({
+      speaker: 'TROPHY CASE',
+      pages: [
+        'Trophies from real work:',
+        ...d.stats.map((st) => `${st.value} — ${st.label}.`),
+        'An empty spot is labelled: "BACKEND BADGE — beat the GYM LEADER".',
+      ],
+    }),
     weights: () => ({ speaker: 'WEIGHT RACK', pages: ['Heavy lifting equipment. The plates are labeled "LEGACY MIGRATIONS".'] }),
   };
 }
@@ -3161,20 +3480,36 @@ function getBattleBackdropHD(): HTMLCanvasElement {
    § 7 — SOUND (tiny WebAudio chiptune blips)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type MusicTrack = 'overworld' | 'battle' | 'boss';
+type MusicTrack = 'overworld' | 'home' | 'gallery' | 'gym' | 'route' | 'heal' | 'battle' | 'boss';
 
-/* Music loops. Notes are semitones from `lead` (melody, chord stabs) or
+/* Music loops. Notes are semitones from `lead` (melody, chord stabs, arps) or
    `bass` (bassline); null = rest. Drums: one character per step, k kick ·
-   s snare · h hat · . rest. Shorter parts repeat under longer ones. */
+   s snare · h hat · . rest. Shorter parts repeat under longer ones.
+   `arp` is the classic chiptune arpeggio: per eighth-note step, a chord whose
+   tones are cycled `arpRate` times per step (2 = sixteenths). `swing` delays
+   every off-beat eighth by that fraction of a step. */
 type MusicTrackDef = {
+  name: string; // jukebox label
   bpm: number;
   lead: number;
   bass: number;
   melody: (number | null)[];
   bassline: (number | null)[];
   chords?: (number[] | null)[];
+  arp?: (number[] | null)[];
+  arpRate?: 1 | 2;
+  arpWave?: OscillatorType | 'pulse';
+  arpVol?: number;
+  leadWave?: OscillatorType | 'pulse';
+  leadVol?: number;
+  swing?: number;
   drums?: string;
 };
+
+// One chord per bar of eighths, for the arpeggio voice.
+const arpBars = (...chords: number[][]) => chords.flatMap((c) => Array<number[]>(8).fill(c));
+// Half-bar chords (four eighths each), for faster harmonic rhythm.
+const arpHalves = (...chords: number[][]) => chords.flatMap((c) => Array<number[]>(4).fill(c));
 
 // Chord stabs on beats 2 and 4 of a bar of eighths.
 const stabs = (...chords: number[][]) => chords.flatMap((c) => [null, null, c, null, null, null, c, null]);
@@ -3190,6 +3525,7 @@ const OW_STABS_A = stabs([-12, -8, -5], [-12, -8, -3], [-12, -7, -3], [-13, -10,
 const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
   // Town theme: an easygoing F major tune over I-vi-IV-V, soft stabs and hats.
   overworld: {
+    name: 'TOWN THEME',
     bpm: 104,
     lead: 349.23, // F4
     bass: 87.31, // F2
@@ -3231,9 +3567,179 @@ const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
     ],
     // eighth-note hats with an open-feel snare on the backbeat, and a fill at the end of each 8 bars
     drums: 'kh.hshkh'.repeat(7) + 'khshssss' + 'kh.hshkh'.repeat(7) + 'kshsskss',
+    // sparkling sixteenths an octave up: F Dm Bb C (A, twice), then the B-section changes
+    arp: [
+      ...arpBars([12, 16, 19, 24], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19]),
+      ...arpBars([12, 16, 19, 24], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19]),
+      ...arpBars([5, 9, 12, 17], [7, 11, 14, 19], [4, 7, 11, 16], [9, 12, 16, 21], [2, 5, 9, 14], [7, 11, 14, 19], [12, 16, 19, 24], [7, 11, 14, 19]),
+    ],
+    arpRate: 2,
+    arpVol: 0.007,
+  },
+
+  // ABOUT-ME HOUSE: a slow, swung lo-fi loop on I-vi-ii-V with seventh chords,
+  // eighth-note arps on a soft triangle and a laid-back kick/snare.
+  home: {
+    name: 'COZY CODE',
+    bpm: 84,
+    lead: 261.63, // C4
+    bass: 65.41, // C2
+    swing: 0.18,
+    leadVol: 0.026,
+    melody: [
+      16, null, 19, null, 23, null, 21, 19,
+      16, null, null, 12, 14, null, 16, null,
+      17, null, 21, null, 24, null, 21, 17,
+      19, null, 17, null, 14, null, null, null,
+      16, null, 19, null, 23, null, 26, 23,
+      24, null, 23, 21, 19, null, 16, null,
+      17, 19, 21, null, 24, null, 21, null,
+      19, null, 23, null, 26, null, null, null,
+    ],
+    bassline: [
+      0, null, null, null, 7, null, 4, null,
+      -3, null, null, null, 4, null, 0, null,
+      2, null, null, null, 9, null, 5, null,
+      -5, null, null, null, 2, null, -1, null,
+    ],
+    // Cmaj7 Am7 Dm7 G7
+    arp: arpBars([0, 4, 7, 11], [-3, 0, 4, 7], [2, 5, 9, 12], [-5, -1, 2, 5]),
+    arpRate: 1,
+    arpWave: 'triangle',
+    arpVol: 0.03,
+    drums: 'k.h.s.h.k.hks.h.',
+  },
+
+  // PROJECT GALLERY / CAREER HALL: unhurried and elegant — long melody notes
+  // over rippling sixteenth arpeggios on vi-IV-I-V.
+  gallery: {
+    name: 'GALLERY WALK',
+    bpm: 96,
+    lead: 261.63, // C4
+    bass: 65.41, // C2
+    leadVol: 0.024,
+    melody: [
+      16, null, null, null, 19, null, 21, null,
+      21, null, null, null, 17, null, null, null,
+      19, null, null, null, 16, null, 19, null,
+      23, null, null, null, 19, null, null, null,
+      24, null, 23, null, 21, null, 16, null,
+      17, null, 21, null, 24, null, null, null,
+      26, null, 24, null, 23, null, 19, null,
+      23, null, null, null, null, null, null, null,
+    ],
+    bassline: [
+      -3, null, null, null, 9, null, null, null,
+      -7, null, null, null, 5, null, null, null,
+      0, null, null, null, 12, null, null, null,
+      -5, null, null, null, 7, null, null, null,
+    ],
+    // Am F C G
+    arp: arpBars([9, 12, 16, 21], [5, 9, 12, 17], [7, 12, 16, 19], [7, 11, 14, 19]),
+    arpRate: 2,
+    arpVol: 0.009,
+    drums: 'k.h.h.h.',
+  },
+
+  // SKILLS GYM: driving E minor — octave bass, a pushing riff and a backbeat.
+  gym: {
+    name: 'GYM WARM-UP',
+    bpm: 138,
+    lead: 329.63, // E4
+    bass: 82.41, // E2
+    melody: [
+      12, null, 12, 14, 15, null, 14, 12,
+      8, null, 12, null, 15, null, 12, 8,
+      10, null, 14, null, 17, null, 14, 10,
+      7, null, 11, null, 14, null, 19, null,
+      19, null, 17, 15, 14, null, 12, null,
+      15, null, 12, 15, 20, null, 19, 15,
+      17, null, 14, 17, 22, null, 19, 17,
+      7, 11, 14, 19, 23, null, null, null,
+    ],
+    bassline: [
+      0, 12, 0, 12, 0, 12, 0, 12,
+      -4, 8, -4, 8, -4, 8, -4, 8,
+      -2, 10, -2, 10, -2, 10, -2, 10,
+      -5, 7, -5, 7, -5, 7, -5, 7,
+    ],
+    // Em C D B
+    arp: arpBars([12, 15, 19], [8, 12, 15], [10, 14, 17], [7, 11, 14]),
+    arpRate: 2,
+    arpVol: 0.008,
+    drums: 'khshkhskkhshkhss',
+  },
+
+  // DEBUG MEADOW / TANGLED FOREST: an upbeat D mixolydian adventure theme.
+  route: {
+    name: 'ROUTE 404',
+    bpm: 120,
+    lead: 293.66, // D4
+    bass: 73.42, // D2
+    melody: [
+      12, null, 14, 16, 19, null, 16, null,
+      14, null, 10, null, 7, null, 10, null,
+      12, null, 14, null, 17, null, 19, 17,
+      16, null, 14, 12, 14, null, null, null,
+      16, null, 21, null, 19, null, 16, null,
+      17, null, 14, null, 12, null, 14, 17,
+      14, null, 19, null, 23, null, 19, null,
+      21, null, 23, null, 26, null, null, null,
+    ],
+    bassline: [
+      0, null, 7, null, 12, null, 7, null,
+      -2, null, 5, null, 10, null, 5, null,
+      -7, null, 0, null, 5, null, 0, null,
+      0, null, 7, null, 12, null, 7, null,
+      -3, null, 4, null, 9, null, 4, null,
+      -7, null, 0, null, 5, null, 0, null,
+      -5, null, 2, null, 7, null, 2, null,
+      -5, null, 2, null, -5, -3, -1, null, // walk A-B-C# back up to D
+    ],
+    // D C G D | Bm G A A
+    arp: arpBars([12, 16, 19], [10, 14, 17], [17, 21, 24], [12, 16, 19], [21, 24, 28], [17, 21, 24], [19, 23, 26], [19, 23, 26]),
+    arpRate: 2,
+    arpVol: 0.008,
+    drums: 'khshkhsh'.repeat(7) + 'khshssss',
+  },
+
+  // HEAL CENTER: a gentle music-box lullaby — no drums, triangle arps.
+  heal: {
+    name: 'HEAL & REST',
+    bpm: 76,
+    lead: 349.23, // F4
+    bass: 87.31, // F2
+    leadWave: 'triangle',
+    leadVol: 0.05,
+    melody: [
+      12, null, null, null, 16, null, null, null,
+      17, null, null, null, 14, null, null, null,
+      12, null, null, null, 9, null, 7, null,
+      7, null, null, null, null, null, null, null,
+      12, null, 16, null, 19, null, null, null,
+      17, null, 21, null, 19, null, 17, null,
+      16, null, 14, null, 12, null, 9, null,
+      11, null, null, null, 7, null, null, null,
+    ],
+    bassline: [
+      0, null, null, null, 7, null, null, null,
+      -7, null, null, null, 0, null, null, null,
+      0, null, null, null, 7, null, null, null,
+      -5, null, null, null, 2, null, null, null,
+      0, null, null, null, 7, null, null, null,
+      -7, null, null, null, 0, null, null, null,
+      -3, null, null, null, 4, null, null, null,
+      -5, null, null, null, 2, null, null, null,
+    ],
+    // F Bb F C | F Bb Dm C
+    arp: arpBars([12, 16, 19, 24], [10, 14, 17, 22], [12, 16, 19, 24], [7, 11, 14, 19], [12, 16, 19, 24], [10, 14, 17, 22], [9, 12, 16, 21], [7, 11, 14, 19]),
+    arpRate: 1,
+    arpWave: 'sine',
+    arpVol: 0.03,
   },
   // Wild battle: an A minor riff over a pedal, climbing each bar, with a backbeat.
   battle: {
+    name: 'WILD BUG!',
     bpm: 150,
     lead: 220, // A3
     bass: 110, // A2
@@ -3250,16 +3756,37 @@ const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
       7, null, 7, 19, 7, null, 7, 19,
     ],
     drums: 'khshkhsh',
+    // Am Am Dm E
+    arp: arpBars([12, 15, 19], [12, 15, 19], [17, 20, 24], [19, 23, 26]),
+    arpRate: 2,
+    arpVol: 0.007,
   },
   // GYM LEADER fight: faster, lower, a descending minor run over a driving bass
   boss: {
+    name: 'GYM LEADER',
     bpm: 168,
     lead: 196, // G3
     bass: 98, // G2
     melody: [0, 3, 7, 10, 12, 10, 7, 3, 0, 3, 8, 7, 5, 3, 2, -2],
     bassline: [0, 0, 0, 12, -2, -2, -2, 10, -4, -4, -4, 8, -5, -5, 7, -5],
     drums: 'kkshkhsh',
+    // Gm F Eb D, half a bar each
+    arp: arpHalves([12, 15, 19], [10, 14, 17], [8, 12, 15], [7, 11, 14]),
+    arpRate: 2,
+    arpVol: 0.007,
   },
+};
+
+// Which theme plays where (battles override this).
+const MAP_MUSIC: Record<string, MusicTrack> = {
+  town: 'overworld',
+  house: 'home',
+  gallery: 'gallery',
+  career: 'gallery',
+  gym: 'gym',
+  heal: 'heal',
+  meadow: 'route',
+  forest: 'route',
 };
 
 class SFX {
@@ -3445,19 +3972,29 @@ class SFX {
     // If the tab was throttled, don't schedule a burst of notes in the past.
     if (this.nextNoteTime < ctx.currentTime) this.nextNoteTime = ctx.currentTime + 0.02;
     while (this.nextNoteTime < ctx.currentTime + 0.13) {
-      const at = this.nextNoteTime;
       const i = this.step % t.melody.length;
+      // swing: push every off-beat eighth a little late
+      const at = this.nextNoteTime + (t.swing && i % 2 === 1 ? t.swing * stepDur : 0);
       const m = t.melody[i];
       if (m !== null) {
         // legato: a melody note rings on through the rests that follow it
         let len = 1;
         while (len < 4 && t.melody[(i + len) % t.melody.length] === null) len++;
-        this.playAt(t.lead * 2 ** (m / 12), stepDur * (len - 0.15), 'pulse', 0.03, at, { pan: 0.12, echo: true });
+        this.playAt(t.lead * 2 ** (m / 12), stepDur * (len - 0.15), t.leadWave ?? 'pulse', t.leadVol ?? 0.03, at, { pan: 0.12, echo: true });
       }
       const b = t.bassline[i % t.bassline.length];
       if (b !== null) this.playAt(t.bass * 2 ** (b / 12), stepDur * 1.3, 'triangle', 0.06, at, { sustain: 0.8 });
       const chord = t.chords?.[i % t.chords.length];
       if (chord) chord.forEach((n, k) => this.playAt(t.lead * 2 ** (n / 12), stepDur * 1.5, 'pulse', 0.009, at, { pan: -0.25 + k * 0.1, sustain: 0.5 }));
+      const arp = t.arp?.[i % t.arp.length];
+      if (arp) {
+        const rate = t.arpRate ?? 2;
+        const sub = stepDur / rate;
+        for (let k = 0; k < rate; k++) {
+          const tone = arp[(this.step * rate + k) % arp.length];
+          this.playAt(t.lead * 2 ** (tone / 12), sub * 0.9, t.arpWave ?? 'pulse', t.arpVol ?? 0.008, at + k * sub, { pan: -0.3, sustain: 0.45 });
+        }
+      }
       const hit = t.drums?.[i % t.drums.length];
       if (hit && hit !== '.') this.drum(hit, at);
       this.nextNoteTime += stepDur;
@@ -3644,18 +4181,28 @@ function FootShadow() {
 
 // Ambient life: a few pixel butterflies drifting on looping paths over the
 // town. Purely decorative (no collisions), skipped for reduced motion.
-const BUTTERFLIES = [
-  { x: 16, y: 15, wing: '#fde68a', dark: '#d97706', dur: 17 },
-  { x: 23, y: 15, wing: '#f9a8d4', dark: '#db2777', dur: 21 },
-  { x: 33, y: 16, wing: '#bae6fd', dark: '#0284c7', dur: 19 },
-  { x: 8, y: 21, wing: '#fef3c7', dark: '#a16207', dur: 23 },
-  { x: 40, y: 20, wing: '#ddd6fe', dark: '#7c3aed', dur: 18 },
-];
-function Butterflies() {
-  if (reducedMotion) return null;
+type ButterflySpot = { x: number; y: number; wing: string; dark: string; dur: number };
+const BUTTERFLIES: Record<string, ButterflySpot[]> = {
+  town: [
+    { x: 16, y: 15, wing: '#fde68a', dark: '#d97706', dur: 17 },
+    { x: 23, y: 15, wing: '#f9a8d4', dark: '#db2777', dur: 21 },
+    { x: 33, y: 16, wing: '#bae6fd', dark: '#0284c7', dur: 19 },
+    { x: 8, y: 21, wing: '#fef3c7', dark: '#a16207', dur: 23 },
+    { x: 40, y: 20, wing: '#ddd6fe', dark: '#7c3aed', dur: 18 },
+  ],
+  meadow: [
+    { x: 5, y: 5, wing: '#fde68a', dark: '#d97706', dur: 16 },
+    { x: 15, y: 6, wing: '#f9a8d4', dark: '#db2777', dur: 20 },
+    { x: 6, y: 11, wing: '#bae6fd', dark: '#0284c7', dur: 18 },
+    { x: 16, y: 14, wing: '#ddd6fe', dark: '#7c3aed', dur: 22 },
+  ],
+};
+function Butterflies({ mapId }: { mapId: string }) {
+  const spots = BUTTERFLIES[mapId];
+  if (reducedMotion || !spots) return null;
   return (
     <>
-      {BUTTERFLIES.map((b, i) => {
+      {spots.map((b, i) => {
         const r = (k: number) => Math.round((hash2(i * 17 + k, k * 5 + 3) - 0.5) * 56);
         const xs = [0, r(1), r(2), r(3), r(4), 0];
         const ys = [0, r(5) / 2, r(6) / 2, r(7) / 2, r(8) / 2, 0];
@@ -3684,6 +4231,186 @@ function Butterflies() {
           </motion.div>
         );
       })}
+    </>
+  );
+}
+
+// ——— Map effects (DOM layer over the map canvas, in art pixels) ———
+
+const hexA = (hex: string, a: number) => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
+// Light pools cast by glowing decor: centre offset (art px from the tile's
+// top-left), radius, colour and an animation style.
+type LightSpec = { dx: number; dy: number; r: number; color: string; anim?: 'flicker' | 'pulse' | 'tv' };
+function lightFor(d: Decor): LightSpec | null {
+  switch (d.type) {
+    case 'fireplace': return { dx: 8, dy: 7, r: 38, color: 'rgba(255,146,60,0.55)', anim: 'flicker' };
+    case 'tv': return { dx: 8, dy: 8, r: 18, color: 'rgba(147,197,253,0.45)', anim: 'tv' };
+    case 'desk': return { dx: 9, dy: 0, r: 18, color: 'rgba(56,189,248,0.35)', anim: 'pulse' };
+    case 'arcade': return { dx: 8, dy: -2, r: 24, color: 'rgba(244,114,182,0.45)', anim: 'pulse' };
+    case 'jukebox': return { dx: 8, dy: 0, r: 26, color: 'rgba(251,191,36,0.45)', anim: 'pulse' };
+    case 'healmachine': return { dx: 8, dy: 8, r: 32, color: 'rgba(103,232,249,0.45)', anim: 'pulse' };
+    case 'exhibit': return { dx: 8, dy: 12, r: 26, color: hexA(d.color ?? '#38bdf8', 0.6), anim: 'pulse' };
+    case 'serverrack': return { dx: 8, dy: 2, r: 18, color: 'rgba(74,222,128,0.28)', anim: 'pulse' };
+    case 'vending': return { dx: 8, dy: -2, r: 22, color: 'rgba(147,197,253,0.4)' };
+    default: return null;
+  }
+}
+
+// Deterministic per-index pseudo-random in [0,1).
+const rnd = (i: number, k: number) => hash2(i * 31 + k * 7, k * 13 + 5);
+
+function MapFx({ map }: { map: GameMap }) {
+  const W = map.rows[0].length * TILE;
+  const H = map.rows.length * TILE;
+  const indoor = !isOutdoor(map);
+  const lights = map.decor.map((d) => ({ d, l: lightFor(d) })).filter((x): x is { d: Decor; l: LightSpec } => x.l !== null);
+  return (
+    <>
+      {/* light pools — above the floor, under characters */}
+      {lights.map(({ d, l }, i) => (
+        <div
+          key={`l${i}`}
+          aria-hidden
+          className={`absolute pointer-events-none fx-light ${l.anim ? `fx-${l.anim}` : ''}`}
+          style={{
+            left: d.x * TILE + l.dx - l.r,
+            top: d.y * TILE + l.dy - l.r,
+            width: l.r * 2,
+            height: l.r * 2,
+            background: `radial-gradient(circle, ${l.color} 0%, transparent 68%)`,
+            animationDelay: `${(i % 5) * 0.37}s`,
+            zIndex: 6,
+          }}
+        />
+      ))}
+
+      {map.decor.map((d, i) => {
+        const x = d.x * TILE, y = d.y * TILE;
+        if (d.type === 'fireplace') {
+          // three flame tongues inside the firebox, flickering out of step
+          return (
+            <div key={`f${i}`} aria-hidden className="absolute pointer-events-none" style={{ left: x + 5, top: y + 4, width: 7, height: 7, zIndex: 7 }}>
+              {[0, 1, 2].map((k) => (
+                <div
+                  key={k}
+                  className="absolute bottom-0 fx-flame"
+                  style={{
+                    left: k * 2.4,
+                    width: 2.4,
+                    height: k === 1 ? 7 : 5,
+                    background: 'linear-gradient(to top, #ea580c 0%, #f97316 35%, #fbbf24 70%, #fef3c7 100%)',
+                    animationDelay: `${k * 0.13}s`,
+                  }}
+                />
+              ))}
+            </div>
+          );
+        }
+        if (d.type === 'serverrack') {
+          return (
+            <div key={`s${i}`} aria-hidden className="absolute pointer-events-none" style={{ left: x, top: y, zIndex: 7 }}>
+              {Array.from({ length: 14 }).map((_, k) => {
+                const u = Math.floor(k / 2);
+                const amber = rnd(i * 20 + k, 3) > 0.8;
+                return (
+                  <div
+                    key={k}
+                    className="absolute fx-led"
+                    style={{
+                      left: (k % 2 ? 35 : 30) / HD,
+                      top: (-23 + u * 10) / HD,
+                      width: 1,
+                      height: 1,
+                      background: amber ? '#fbbf24' : '#4ade80',
+                      boxShadow: `0 0 2px ${amber ? '#fbbf24' : '#4ade80'}`,
+                      animationDuration: `${0.6 + rnd(i * 20 + k, 1) * 1.6}s`,
+                      animationDelay: `${rnd(i * 20 + k, 2) * 1.5}s`,
+                    }}
+                  />
+                );
+              })}
+            </div>
+          );
+        }
+        if (d.type === 'coffee') {
+          return (
+            <div key={`c${i}`} aria-hidden className="absolute pointer-events-none" style={{ left: x + 7, top: y + 1, zIndex: 7 }}>
+              {[0, 1].map((k) => (
+                <div key={k} className="absolute fx-steam" style={{ left: k * 2, width: 2, height: 2, animationDelay: `${k * 0.9}s` }} />
+              ))}
+            </div>
+          );
+        }
+        if (d.type === 'jukebox') {
+          return (
+            <div key={`j${i}`} aria-hidden className="absolute pointer-events-none" style={{ left: x + 4, top: y - 8, zIndex: 78 }}>
+              {[0, 1, 2].map((k) => (
+                <span key={k} className="absolute fx-note" style={{ left: k * 4, animationDelay: `${k * 1.1}s`, color: ['#f472b6', '#fbbf24', '#38bdf8'][k] }}>
+                  ♪
+                </span>
+              ))}
+            </div>
+          );
+        }
+        return null;
+      })}
+
+      {/* chimney smoke on the town's houses (the heal center has no chimney) */}
+      {map.buildings
+        .filter((b) => !b.heal)
+        .map((b, i) => {
+          const cx = (b.x + b.w) * TILE - 10 + 2;
+          const cy = b.y * TILE - 10;
+          return (
+            <div key={`sm${i}`} aria-hidden className="absolute pointer-events-none" style={{ left: cx, top: cy, zIndex: 79 }}>
+              {[0, 1, 2].map((k) => (
+                <div key={k} className="absolute fx-smoke" style={{ width: 3, height: 3, animationDelay: `${k * 1.3 + i * 0.4}s` }} />
+              ))}
+            </div>
+          );
+        })}
+
+      {/* indoor dust motes drifting through the light */}
+      {indoor &&
+        Array.from({ length: 16 }).map((_, k) => (
+          <div
+            key={`m${k}`}
+            aria-hidden
+            className="absolute pointer-events-none fx-mote"
+            style={{
+              left: TILE + rnd(k, 1) * (W - 2 * TILE),
+              top: 2 * TILE + rnd(k, 2) * (H - 3 * TILE),
+              width: 1,
+              height: 1,
+              animationDuration: `${7 + rnd(k, 3) * 7}s`,
+              animationDelay: `${-rnd(k, 4) * 10}s`,
+              zIndex: 70,
+            }}
+          />
+        ))}
+
+      {/* fireflies in the forest */}
+      {map.id === 'forest' &&
+        Array.from({ length: 22 }).map((_, k) => (
+          <div
+            key={`ff${k}`}
+            aria-hidden
+            className="absolute pointer-events-none fx-firefly"
+            style={{
+              left: 2 * TILE + rnd(k, 5) * (W - 4 * TILE),
+              top: TILE + rnd(k, 6) * (H - 3 * TILE),
+              width: 1,
+              height: 1,
+              animationDuration: `${4 + rnd(k, 7) * 4}s, ${1.4 + rnd(k, 8) * 1.8}s`,
+              animationDelay: `${-rnd(k, 9) * 6}s, ${-rnd(k, 10) * 3}s`,
+              zIndex: 78,
+            }}
+          />
+        ))}
     </>
   );
 }
@@ -4905,7 +5632,7 @@ function BattleScreen({
    § 11 — THE GAME
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type Particle = { id: number; x: number; y: number; seed: number };
+type Particle = { id: number; x: number; y: number; seed: number; kind?: 'grass' | 'dust' };
 type DialogueState = { spec: DialogueSpec; page: number; typed: boolean; actionIdx: number } | null;
 
 // `?boot=<mapId>[&x=&y=]` skips the title screen entirely (headless testing hook).
@@ -5068,6 +5795,7 @@ function Game() {
   const [dialogue, setDialogue] = useState<DialogueState>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [fade, setFade] = useState(false);
+  const [jukebox, setJukebox] = useState<MusicTrack | null>(null);
   // Iris-wipe warp transition: a circular "hole" in a black overlay, radius in
   // vmax (100 = comfortably covers every corner regardless of aspect ratio).
   const irisRadius = useMotionValue(100);
@@ -5230,6 +5958,10 @@ function Game() {
       if (a.startTrainer) pendingTrainerRef.current = a.startTrainer; // starts once the dialogue closes
       if (a.grantBadge) grantBadge(a.grantBadge);
       if (a.href) window.open(a.href, a.href.startsWith('mailto:') ? '_self' : '_blank', 'noopener');
+      if (a.music) {
+        setJukebox(a.music);
+        showToast(`♪ Now playing: ${MUSIC_TRACKS[a.music].name}`);
+      }
       if (a.heal) {
         setPartyHp(fullPartyHp());
         sfx.catchWin();
@@ -5835,6 +6567,12 @@ function Game() {
         window.setTimeout(() => setParticles((prev) => prev.filter((pt) => pt.id !== id)), 520);
       }
     }
+    // running kicks up a little dust on dirt paths
+    if (!tall && !reducedMotion && runRef.current && m.kind === 'town' && ch === 'P') {
+      const id = particleIdRef.current++;
+      setParticles((prev) => [...prev.slice(-14), { id, x: p.tile.x * TILE, y: p.tile.y * TILE, seed: Math.floor(rngRef.current() * 1e9), kind: 'dust' }]);
+      window.setTimeout(() => setParticles((prev) => prev.filter((pt) => pt.id !== id)), 460);
+    }
     const spotter = spotTrainer(m, p);
     if (spotter) {
       beginTrainerApproach(spotter);
@@ -6029,7 +6767,12 @@ function Game() {
   // encounter; silent on the title screen, the classic CV overlay, or when
   // muted. The cleanup stops the scheduler on unmount / HMR so the interval and
   // its WebAudio voices never orphan (and two loops can't stack on Fast Refresh).
-  const musicTrack: MusicTrack = battle ? battle.trainer?.def.music ?? 'battle' : 'overworld';
+  // the house JUKEBOX can override the house theme
+  const musicTrack: MusicTrack = battle
+    ? battle.trainer?.def.music ?? 'battle'
+    : mapId === 'house' && jukebox
+      ? jukebox
+      : MAP_MUSIC[mapId] ?? 'overworld';
   useEffect(() => {
     if (phase !== 'playing' || muted || classicView) {
       sfx.stopMusic();
@@ -6338,7 +7081,21 @@ function Game() {
           <AnimatePresence>
             {particles.map((pt) => (
               <div key={pt.id} className="absolute left-0 top-0 pointer-events-none" style={{ transform: `translate(${pt.x}px, ${pt.y}px)`, zIndex: 60 }}>
-                {[0, 1, 2, 3, 4, 5].map((i) => {
+                {pt.kind === 'dust'
+                  ? [0, 1, 2, 3].map((i) => {
+                      const side = i % 2 ? 1 : -1;
+                      return (
+                        <motion.span
+                          key={i}
+                          initial={{ x: 7, y: 13, opacity: 0.8, scale: 1 }}
+                          animate={{ x: 7 + side * (3 + i * 2), y: 11 - i, opacity: 0, scale: 1.6 }}
+                          transition={{ duration: 0.42, ease: 'easeOut' }}
+                          className="absolute w-[2px] h-[2px]"
+                          style={{ background: i % 2 ? '#e5d3a8' : '#cdb88a' }}
+                        />
+                      );
+                    })
+                  : [0, 1, 2, 3, 4, 5].map((i) => {
                   const ang = (i / 6) * Math.PI * 2 + (pt.seed % 10) / 10;
                   return (
                     <motion.span
@@ -6358,7 +7115,8 @@ function Game() {
 
           {/* Soft cloud shadows drifting over the outdoor maps (CSS only; static
               under prefers-reduced-motion). Covers the forest ring too. */}
-          {mapId === 'town' && <Butterflies />}
+          <MapFx map={map} />
+          <Butterflies mapId={mapId} />
 
           {isOutdoor(map) && (
             <div
@@ -6375,7 +7133,10 @@ function Game() {
           )}
         </div>
         {/* warm late-afternoon light and a soft vignette over the outdoor view */}
-        {isOutdoor(map) && <div aria-hidden className="world-grade absolute inset-0 pointer-events-none" />}
+        <div
+          aria-hidden
+          className={`absolute inset-0 pointer-events-none ${mapId === 'forest' ? 'world-grade-forest' : isOutdoor(map) ? 'world-grade' : 'world-grade-indoor'}`}
+        />
       </div>
 
       {/* ——— HUD ——— */}
