@@ -345,3 +345,68 @@ canvas {
     opacity: 0.6;
   }
 }
+
+/* ————— Time of day (DayNight) ————— */
+
+/* low morning mist: soft horizontal bands drifting sideways */
+.fx-mist {
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.85) 50%, transparent);
+  filter: blur(2px);
+  animation: fx-mist linear infinite alternate;
+}
+
+@keyframes fx-mist {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+
+/* morning sunbeams: diagonal warm shafts, screen-blended */
+.fx-beams {
+  mix-blend-mode: screen;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0px,
+    transparent 70px,
+    rgba(255, 228, 170, 0.35) 95px,
+    rgba(255, 236, 190, 0.5) 110px,
+    rgba(255, 228, 170, 0.35) 125px,
+    transparent 150px,
+    transparent 230px
+  );
+  animation: fx-beams 14s ease-in-out infinite alternate;
+}
+
+@keyframes fx-beams {
+  from { background-position: 0 0; }
+  to { background-position: 60px 0; }
+}
+
+/* lit window panes at night, with a mullion and transom, flickering gently */
+.fx-window {
+  background:
+    linear-gradient(#241d33, #241d33) 3px 0 / 2px 100% no-repeat,
+    linear-gradient(#241d33, #241d33) 0 3.6px / 100% 0.7px no-repeat,
+    linear-gradient(180deg, #fff3c4 0%, #fcd34d 60%, #f59e0b 100%);
+  box-shadow: 0 0 4px 1px rgba(255, 200, 110, 0.55);
+  animation: fx-window 6s ease-in-out infinite;
+}
+
+@keyframes fx-window {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.88; }
+  50% { opacity: 1; }
+  80% { opacity: 0.94; }
+}
+
+.fx-lamp {
+  animation: fx-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-mist,
+  .fx-beams,
+  .fx-window,
+  .fx-lamp {
+    animation: none;
+  }
+}

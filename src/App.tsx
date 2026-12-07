@@ -1275,7 +1275,8 @@ type DecorType =
   | 'sign' | 'mailbox' | 'bed' | 'desk' | 'bookshelf' | 'tv' | 'sofa'
   | 'plant' | 'exhibit' | 'bench' | 'weights' | 'platform' | 'healmachine' | 'counter'
   | 'plaque' | 'diploma' | 'fence' | 'flowers'
-  | 'fireplace' | 'arcade' | 'jukebox' | 'serverrack' | 'whiteboard' | 'coffee' | 'vending' | 'poster' | 'banner' | 'trophy';
+  | 'fireplace' | 'arcade' | 'jukebox' | 'serverrack' | 'whiteboard' | 'coffee' | 'vending' | 'poster' | 'banner' | 'trophy'
+  | 'lamp';
 
 type Decor = {
   type: DecorType;
@@ -1304,6 +1305,7 @@ const DECOR_HINTS: Partial<Record<DecorType, string>> = {
   poster: 'READ: POSTER',
   banner: 'READ: BANNER',
   trophy: 'VIEW: TROPHIES',
+  lamp: 'LOOK: STREET LAMP',
 };
 
 // All decor is drawn in fine pixels from its tile's top-left; negative fy
@@ -1826,6 +1828,25 @@ function paintDecor(ctx: Ctx, d: Decor, kind: MapKind) {
         put(21, 7, 6, 2, '#f8fafc');
         break;
       }
+      case 'lamp': {
+        // cast-iron street lamp: stone base, slim post, a lantern head with
+        // pale glass (it lights up at dusk in DayNight)
+        put(15, 44, 18, 3, 'rgba(30,61,40,0.3)');
+        put(18, 37, 12, 8, '#374151');
+        put(18, 37, 12, 1, '#6b7280');
+        put(22, -14, 4, 52, '#1f2937');
+        put(22, -14, 1, 52, '#4b5563');
+        put(17, -29, 14, 2, '#1f2937');
+        put(15, -27, 18, 4, '#1f2937');
+        put(15, -27, 18, 1, '#4b5563');
+        put(16, -23, 16, 13, '#111827');
+        put(18, -21, 12, 9, '#e8e1c9');
+        put(18, -21, 12, 2, '#f8f3e1');
+        put(23, -21, 2, 9, '#111827');
+        put(16, -10, 16, 3, '#1f2937');
+        put(21, -32, 6, 3, '#1f2937');
+        break;
+      }
       case 'trophy': {
         // glass trophy case: gold and silver cups, a medal, a glare stripe
         put(3, -22, 42, 68, '#6b4423');
@@ -1964,6 +1985,11 @@ const MAPS: Record<string, GameMap> = {
       { type: 'sign', x: 16, y: 21, solid: true, dialogueId: 'sign_welcome' },
       { type: 'sign', x: 13, y: 3, solid: true, dialogueId: 'sign_meadow' },
       { type: 'mailbox', x: 7, y: 20, solid: true, dialogueId: 'mailbox' },
+      // street lamps along the main road and by the pond (lit from dusk to dawn)
+      { type: 'lamp', x: 6, y: 11, solid: true, dialogueId: 'lamp' },
+      { type: 'lamp', x: 21, y: 11, solid: true, dialogueId: 'lamp' },
+      { type: 'lamp', x: 33, y: 11, solid: true, dialogueId: 'lamp' },
+      { type: 'lamp', x: 23, y: 16, solid: true, dialogueId: 'lamp' },
       // east-end garden: two flower beds behind a picket fence
       ...[35, 36, 37, 38, 39, 40, 41].flatMap((x): Decor[] => [
         { type: 'flowers', x, y: 16, solid: true },
@@ -2293,7 +2319,7 @@ if (import.meta.env.DEV) {
    § 6 — DIALOGUE CONTENT (generated from portfolioData)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type DialogueAction = { label: string; href?: string; grantBadge?: string; heal?: boolean; startTrainer?: string; music?: MusicTrack };
+type DialogueAction = { label: string; href?: string; grantBadge?: string; heal?: boolean; startTrainer?: string; music?: MusicTrack; sleep?: boolean };
 type DialogueSpec = { speaker: string; pages: string[]; actions?: DialogueAction[] };
 
 function paginate(text: string, max = 96): string[] {
@@ -2543,7 +2569,15 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
       ]),
     }),
     sofa: () => ({ speaker: 'SOFA', pages: ['A comfy spot for debugging marathons. The cushions have permanent dents.'] }),
-    bed: () => ({ speaker: 'BED', pages: ['Neatly made. Good sleep, clean code — the two pillars of reliability.'] }),
+    bed: () => ({
+      speaker: 'BED',
+      pages: ['Neatly made. Good sleep, clean code — the two pillars of reliability.', 'Take a rest until morning?'],
+      actions: [{ label: 'SLEEP TILL MORNING', sleep: true }, { label: 'NOT NOW' }],
+    }),
+    lamp: () => ({
+      speaker: 'STREET LAMP',
+      pages: ['It switches on by itself at dusk and off at dawn. Event-driven, naturally.'],
+    }),
     plant: () => ({ speaker: 'PLANT', pages: ['It is thriving. Somebody here clearly keeps things alive in production.'] }),
     fireplace: () => ({
       speaker: 'FIREPLACE',
@@ -2567,7 +2601,7 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
     jukebox: () => ({
       speaker: 'JUKEBOX',
       pages: ['A glowing jukebox full of original chiptunes. Pick a record!'],
-      actions: (['home', 'overworld', 'gallery', 'route', 'gym', 'heal'] as MusicTrack[]).map((m) => ({ label: MUSIC_TRACKS[m].name, music: m })),
+      actions: (['home', 'overworld', 'night', 'gallery', 'route', 'gym', 'heal'] as MusicTrack[]).map((m) => ({ label: MUSIC_TRACKS[m].name, music: m })),
     }),
     serverrack: () => ({
       speaker: 'SERVER RACK',
@@ -3480,7 +3514,7 @@ function getBattleBackdropHD(): HTMLCanvasElement {
    § 7 — SOUND (tiny WebAudio chiptune blips)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type MusicTrack = 'overworld' | 'home' | 'gallery' | 'gym' | 'route' | 'heal' | 'battle' | 'boss';
+type MusicTrack = 'overworld' | 'night' | 'home' | 'gallery' | 'gym' | 'route' | 'heal' | 'battle' | 'boss';
 
 /* Music loops. Notes are semitones from `lead` (melody, chord stabs, arps) or
    `bass` (bassline); null = rest. Drums: one character per step, k kick ·
@@ -3575,6 +3609,39 @@ const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
     ],
     arpRate: 2,
     arpVol: 0.007,
+  },
+
+  // Town after dark: slow and hushed — Dm7 Gm7 Bbmaj7 A7, a triangle lead,
+  // sine sixteenths and only a whisper of percussion.
+  night: {
+    name: 'NIGHT SHIFT',
+    bpm: 72,
+    lead: 293.66, // D4
+    bass: 73.42, // D2
+    swing: 0.1,
+    leadWave: 'triangle',
+    leadVol: 0.05,
+    melody: [
+      12, null, null, null, 15, null, 14, null,
+      12, null, null, null, 10, null, null, null,
+      8, null, 12, null, 15, null, 19, null,
+      19, null, 17, null, 14, null, 11, null,
+      19, null, 17, 15, 12, null, null, null,
+      15, null, 17, null, 20, null, 19, 17,
+      15, null, 12, null, 8, null, 12, null,
+      14, null, 11, null, 7, null, null, null,
+    ],
+    bassline: [
+      0, null, null, null, 7, null, null, null,
+      -7, null, null, null, 0, null, null, null,
+      -4, null, null, null, 3, null, null, null,
+      -5, null, null, null, 2, null, null, null,
+    ],
+    arp: arpBars([12, 15, 19, 22], [8, 12, 15, 17], [8, 12, 15, 19], [7, 11, 14, 17]),
+    arpRate: 2,
+    arpWave: 'sine',
+    arpVol: 0.02,
+    drums: '....h.......h..h',
   },
 
   // ABOUT-ME HOUSE: a slow, swung lo-fi loop on I-vi-ii-V with seventh chords,
@@ -4283,7 +4350,7 @@ function MapFx({ map }: { map: GameMap }) {
             height: l.r * 2,
             background: `radial-gradient(circle, ${l.color} 0%, transparent 68%)`,
             animationDelay: `${(i % 5) * 0.37}s`,
-            zIndex: 6,
+            zIndex: 87,
           }}
         />
       ))}
@@ -4411,6 +4478,166 @@ function MapFx({ map }: { map: GameMap }) {
             }}
           />
         ))}
+    </>
+  );
+}
+
+// ——— Time of day ———
+// The in-game clock runs in minutes (0-1439). Each keyframe gives a multiply
+// tint for the world, how "night" it is (lamps, lit windows, fireflies) and
+// how much morning mist hangs low.
+type TimeKey = { m: number; tint: [number, number, number]; night: number; mist: number };
+const TIME_KEYS: TimeKey[] = [
+  { m: 0, tint: [62, 74, 142], night: 1, mist: 0 },
+  { m: 270, tint: [62, 74, 142], night: 1, mist: 0.2 },
+  { m: 345, tint: [214, 168, 196], night: 0.45, mist: 0.9 },
+  { m: 420, tint: [255, 214, 186], night: 0.05, mist: 1 },
+  { m: 540, tint: [255, 246, 230], night: 0, mist: 0.2 },
+  { m: 630, tint: [255, 255, 255], night: 0, mist: 0 },
+  { m: 990, tint: [255, 255, 255], night: 0, mist: 0 },
+  { m: 1080, tint: [255, 196, 142], night: 0, mist: 0 },
+  { m: 1155, tint: [196, 132, 160], night: 0.45, mist: 0 },
+  { m: 1230, tint: [86, 88, 160], night: 0.9, mist: 0 },
+  { m: 1290, tint: [62, 74, 142], night: 1, mist: 0 },
+  { m: 1440, tint: [62, 74, 142], night: 1, mist: 0 },
+];
+type TimeLook = { tint: [number, number, number]; night: number; mist: number };
+function timeLook(min: number): TimeLook {
+  const m = ((min % 1440) + 1440) % 1440;
+  let i = 0;
+  while (i < TIME_KEYS.length - 2 && TIME_KEYS[i + 1].m <= m) i++;
+  const a = TIME_KEYS[i], b = TIME_KEYS[i + 1];
+  const t = b.m === a.m ? 0 : (m - a.m) / (b.m - a.m);
+  const lerp = (x: number, y: number) => x + (y - x) * t;
+  return {
+    tint: [0, 1, 2].map((k) => Math.round(lerp(a.tint[k], b.tint[k]))) as [number, number, number],
+    night: lerp(a.night, b.night),
+    mist: lerp(a.mist, b.mist),
+  };
+}
+const TIME_PHASES = [
+  { start: 330, label: 'MORNING', icon: '🌅' },
+  { start: 600, label: 'DAY', icon: '☀' },
+  { start: 1050, label: 'EVENING', icon: '🌇' },
+  { start: 1230, label: 'NIGHT', icon: '🌙' },
+];
+function timePhase(min: number) {
+  let cur = TIME_PHASES[TIME_PHASES.length - 1];
+  for (const p of TIME_PHASES) if (min >= p.start) cur = p;
+  return cur;
+}
+const clockText = (min: number) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(Math.floor(min % 60)).padStart(2, '0')}`;
+
+// Window panes of a town building (mirrors paintBuilding's window loop), in art px.
+function buildingWindows(b: Building): Vec[] {
+  const wy = (b.y + b.h - 2) * TILE;
+  const out: Vec[] = [];
+  for (let cx = b.x + 1; cx < b.x + b.w - 1; cx += 2) {
+    if (cx === b.door.x) continue;
+    out.push({ x: cx * TILE + 4, y: wy + 5 });
+  }
+  return out;
+}
+
+// Day/night layer, inside the world so the HUD is never tinted. Order: mist
+// (under the tint so dawn colours it), the multiply tint, then everything that
+// emits light (screen-blended so it brightens the darkened scene).
+function DayNight({ map, look, minutes }: { map: GameMap; look: TimeLook; minutes: number }) {
+  const outdoor = isOutdoor(map);
+  const pad = outdoor ? OUTDOOR_PAD : 0;
+  const box = {
+    left: -pad * TILE,
+    top: -pad * TILE,
+    width: (map.rows[0].length + pad * 2) * TILE,
+    height: (map.rows.length + pad * 2) * TILE,
+  };
+  // indoors the rooms are lamp-lit, so the night only dims them a little
+  const k = outdoor ? 1 : 0.4;
+  const tint = look.tint.map((c) => Math.round(255 - (255 - c) * k));
+  const night = look.night;
+  const W = map.rows[0].length * TILE;
+  const H = map.rows.length * TILE;
+  // morning sunbeams between ~6:30 and ~10:30, strongest around 8:00
+  const beams = outdoor ? Math.max(0, 1 - Math.abs(minutes - 480) / 120) : 0;
+  return (
+    <>
+      {outdoor && look.mist > 0.02 && (
+        <div aria-hidden className="absolute pointer-events-none" style={{ ...box, zIndex: 84, opacity: look.mist * 0.55 }}>
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="absolute fx-mist"
+              style={{ left: 0, right: 0, top: `${18 + i * 20}%`, height: 34, animationDuration: `${38 + i * 9}s`, animationDelay: `${-i * 7}s` }}
+            />
+          ))}
+        </div>
+      )}
+      <div
+        aria-hidden
+        className="absolute pointer-events-none"
+        style={{ ...box, zIndex: 85, mixBlendMode: 'multiply', backgroundColor: `rgb(${tint.join(',')})`, transition: 'background-color 2.5s linear' }}
+      />
+      {beams > 0.02 && (
+        <div aria-hidden className="absolute pointer-events-none fx-beams" style={{ ...box, zIndex: 86, opacity: beams * 0.5 }} />
+      )}
+      {outdoor && night > 0.02 && (
+        <div aria-hidden className="absolute pointer-events-none" style={{ left: 0, top: 0, zIndex: 86, opacity: night, transition: 'opacity 2.5s linear' }}>
+          {map.buildings.flatMap((b, bi) =>
+            buildingWindows(b).map((w, wi) => (
+              <div key={`w${bi}-${wi}`}>
+                <div className="absolute fx-window" style={{ left: w.x, top: w.y, width: 8, height: 8, animationDelay: `${(bi * 3 + wi) * 0.7}s` }} />
+                <div
+                  className="absolute"
+                  style={{
+                    left: w.x - 10,
+                    top: w.y + 4,
+                    width: 28,
+                    height: 26,
+                    mixBlendMode: 'screen',
+                    background: 'radial-gradient(ellipse at 50% 40%, rgba(255,196,110,0.55) 0%, transparent 70%)',
+                  }}
+                />
+              </div>
+            )),
+          )}
+          {map.decor
+            .filter((d) => d.type === 'lamp')
+            .map((d, i) => (
+              <div key={`lamp${i}`}>
+                <div
+                  className="absolute"
+                  style={{ left: d.x * TILE + 6, top: d.y * TILE - 7, width: 4, height: 3, background: '#fff4c2', boxShadow: '0 0 4px 2px rgba(255,214,120,0.9)' }}
+                />
+                <div
+                  className="absolute fx-lamp"
+                  style={{
+                    left: d.x * TILE + 8 - 34,
+                    top: d.y * TILE + 2 - 26,
+                    width: 68,
+                    height: 52,
+                    mixBlendMode: 'screen',
+                    background: 'radial-gradient(ellipse at 50% 50%, rgba(255,210,130,0.6) 0%, rgba(255,190,110,0.25) 40%, transparent 70%)',
+                  }}
+                />
+              </div>
+            ))}
+          {map.id === 'town' &&
+            Array.from({ length: 16 }).map((_, i) => (
+              <div
+                key={`tf${i}`}
+                className="absolute fx-firefly"
+                style={{
+                  left: 3 * TILE + rnd(i + 40, 5) * (W - 6 * TILE),
+                  top: 14 * TILE + rnd(i + 40, 6) * (H - 17 * TILE),
+                  width: 1,
+                  height: 1,
+                  animationDuration: `${4 + rnd(i + 40, 7) * 4}s, ${1.4 + rnd(i + 40, 8) * 1.8}s`,
+                  animationDelay: `${-rnd(i + 40, 9) * 6}s, ${-rnd(i + 40, 10) * 3}s`,
+                }}
+              />
+            ))}
+        </div>
+      )}
     </>
   );
 }
@@ -5796,6 +6023,15 @@ function Game() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [fade, setFade] = useState(false);
   const [jukebox, setJukebox] = useState<MusicTrack | null>(null);
+  // In-game clock (minutes). Starts at the visitor's local time — or ?time=HH
+  // for testing — and runs 3 game minutes per real second (a day ≈ 8 min).
+  const [gameMin, setGameMin] = useState(() => {
+    const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('time') : null;
+    if (q !== null && Number.isFinite(Number(q))) return ((Math.round(Number(q) * 60) % 1440) + 1440) % 1440;
+    const now = new Date();
+    return now.getHours() * 60 + now.getMinutes();
+  });
+  const look = timeLook(gameMin);
   // Iris-wipe warp transition: a circular "hole" in a black overlay, radius in
   // vmax (100 = comfortably covers every corner regardless of aspect ratio).
   const irisRadius = useMotionValue(100);
@@ -5958,6 +6194,16 @@ function Game() {
       if (a.startTrainer) pendingTrainerRef.current = a.startTrainer; // starts once the dialogue closes
       if (a.grantBadge) grantBadge(a.grantBadge);
       if (a.href) window.open(a.href, a.href.startsWith('mailto:') ? '_self' : '_blank', 'noopener');
+      if (a.sleep) {
+        // close the iris, jump to 07:00, restore the party, open again
+        setFade(true);
+        window.setTimeout(() => {
+          setGameMin(7 * 60);
+          setPartyHp(fullPartyHp());
+          setFade(false);
+          showToast('☀ Good morning! You wake up rested — party fully restored.');
+        }, 700);
+      }
       if (a.music) {
         setJukebox(a.music);
         showToast(`♪ Now playing: ${MUSIC_TRACKS[a.music].name}`);
@@ -6469,9 +6715,15 @@ function Game() {
         return;
       }
       if (b.phase === 'fight') {
-        const moves = b.party[b.active].moves;
-        if (up.includes(e.key)) setBattle({ ...b, cursor: Math.max(0, b.cursor - 1) });
-        else if (down.includes(e.key)) setBattle({ ...b, cursor: Math.min(moves.length - 1, b.cursor + 1) });
+        // Moves are laid out in a two-column grid (like the main menu), so
+        // W/S move between rows and A/D between columns. From the top-right
+        // move with nothing directly below, S drops to the last move.
+        const n = b.party[b.active].moves.length;
+        const c = b.cursor;
+        if (up.includes(e.key)) setBattle({ ...b, cursor: c >= 2 ? c - 2 : c });
+        else if (down.includes(e.key)) setBattle({ ...b, cursor: c + 2 < n ? c + 2 : c < 2 && n > 2 ? n - 1 : c });
+        else if (left.includes(e.key)) setBattle({ ...b, cursor: c % 2 === 1 ? c - 1 : c });
+        else if (right.includes(e.key)) setBattle({ ...b, cursor: c % 2 === 0 && c + 1 < n ? c + 1 : c });
         else if (go.includes(e.key)) chooseMove(b.cursor);
         else if (back.includes(e.key)) setBattle({ ...b, phase: 'menu', cursor: 0 });
         return;
@@ -6772,7 +7024,9 @@ function Game() {
     ? battle.trainer?.def.music ?? 'battle'
     : mapId === 'house' && jukebox
       ? jukebox
-      : MAP_MUSIC[mapId] ?? 'overworld';
+      : mapId === 'town' && look.night > 0.6
+        ? 'night'
+        : MAP_MUSIC[mapId] ?? 'overworld';
   useEffect(() => {
     if (phase !== 'playing' || muted || classicView) {
       sfx.stopMusic();
@@ -6781,6 +7035,20 @@ function Game() {
     sfx.startMusic(musicTrack);
     return () => sfx.stopMusic();
   }, [phase, muted, musicTrack, classicView]);
+
+  // Advance the clock while exploring (paused in battles, menus and the classic view).
+  const clockRunning = phase === 'playing' && battle === null && !classicView && !menuOpen;
+  useEffect(() => {
+    if (!clockRunning) return;
+    const iv = window.setInterval(() => setGameMin((m) => (m + 6) % 1440), 2000);
+    return () => window.clearInterval(iv);
+  }, [clockRunning]);
+  const skipTime = useCallback(() => {
+    setGameMin((m) => {
+      const next = TIME_PHASES.find((p) => p.start > m) ?? TIME_PHASES[0];
+      return next.start;
+    });
+  }, []);
 
   /* ——— Town tasks ——— */
   const tasks = TOWN_TASKS.map((t) => ({ label: t.label, done: t.done({ seen, badges, caughtBugs }) }));
@@ -7116,7 +7384,8 @@ function Game() {
           {/* Soft cloud shadows drifting over the outdoor maps (CSS only; static
               under prefers-reduced-motion). Covers the forest ring too. */}
           <MapFx map={map} />
-          <Butterflies mapId={mapId} />
+          {look.night < 0.4 && <Butterflies mapId={mapId} />}
+          <DayNight map={map} look={look} minutes={gameMin} />
 
           {isOutdoor(map) && (
             <div
@@ -7128,6 +7397,8 @@ function Game() {
                 width: (map.rows[0].length + OUTDOOR_PAD * 2) * TILE,
                 height: (map.rows.length + OUTDOOR_PAD * 2) * TILE,
                 zIndex: 80,
+                opacity: 1 - look.night,
+                transition: 'opacity 2.5s linear',
               }}
             />
           )}
@@ -7177,6 +7448,14 @@ function Game() {
               aria-label={`Town tasks: ${tasksDone} of ${tasks.length} done`}
             >
               TASKS {tasksDone}/{tasks.length}
+            </button>
+            <button
+              onClick={skipTime}
+              className="rpg-frame-dark px-2 py-1 text-[8px] text-amber-300 hover:brightness-125"
+              title="Skip to the next time of day"
+              aria-label={`Time ${clockText(gameMin)}, ${timePhase(gameMin).label}. Skip to the next time of day`}
+            >
+              {timePhase(gameMin).icon} {clockText(gameMin)} <span className="text-slate-400">»</span>
             </button>
           </div>
 
