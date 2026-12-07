@@ -923,7 +923,7 @@ function paintWater(ctx: Ctx, tx: number, ty: number, frame: number, rows: strin
   });
 }
 
-function paintTallGrass(ctx: Ctx, tx: number, ty: number) {
+function paintTallGrass(ctx: Ctx, tx: number, ty: number, frame = 0) {
   const x = tx * TILE, y = ty * TILE;
   px(ctx, x, y, TILE, TILE, '#57a844');
   fine(ctx, x, y, (put) => {
@@ -934,10 +934,12 @@ function paintTallGrass(ctx: Ctx, tx: number, ty: number) {
         const bx = 1 + b * 6 + row * 3 + Math.floor(hash2(tx * 9 + b, ty * 3 + row) * 2);
         const top = (row ? 10 : 3) + Math.floor(hash2(tx * 5 + b, ty * 11 + row) * 6);
         const body = row ? '#3c8a31' : '#2f7a27';
+        // tips lean one fine pixel with the breeze, front and back rows out of step
+        const lean = (frame + row + (b % 2)) % 2;
         put(bx, top + 3, 3, FT - top - 6, body);
-        put(bx + 1, top, 1, 3, body);
+        put(bx + 1 + lean, top, 1, 3, body);
         put(bx + 2, top + 4, 1, FT - top - 12, row ? '#4c9c3c' : '#3c8a31');
-        put(bx + 1, top, 1, 1, row ? '#7bc561' : '#5aa548');
+        put(bx + 1 + lean, top, 1, 1, row ? '#7bc561' : '#5aa548');
       }
     }
     if (hash2(tx * 71, ty * 41) > 0.9) {
@@ -1110,7 +1112,7 @@ function paintTerrainTile(ctx: Ctx, ch: string, tx: number, ty: number, kind: Ma
       case 'T': paintTree(ctx, tx, ty); return;
       case 'P': paintPath(ctx, tx, ty, rows); return;
       case 'W': paintWater(ctx, tx, ty, frame, rows); return;
-      case 't': paintTallGrass(ctx, tx, ty); return;
+      case 't': paintTallGrass(ctx, tx, ty, frame); return;
       default: paintGrass(ctx, tx, ty); return;
     }
   }
@@ -1140,6 +1142,16 @@ function paintBuilding(ctx: Ctx, b: Building) {
   const wallRows = 2 * TILE;
   const roofH = h - wallRows;
   const W = w * HD; // building width in fine pixels
+  // cast shadow (light from the upper left): a strip down the right side and
+  // a thinner one under the walls, softened by a lighter outer step
+  fine(ctx, x + w, y + 6, (put) => {
+    put(0, 0, 9, (h - 6) * HD + 6, 'rgba(22,50,30,0.24)');
+    put(9, 6, 3, (h - 6) * HD, 'rgba(22,50,30,0.12)');
+  });
+  fine(ctx, x + 6, y + h, (put) => {
+    put(0, 0, (w - 6) * HD, 6, 'rgba(22,50,30,0.24)');
+    put(3, 6, (w - 6) * HD, 2, 'rgba(22,50,30,0.12)');
+  });
   // roof: shingle courses, each with a dark lower edge, a lit top line and
   // staggered gaps between shingles
   px(ctx, x, y, w, roofH, b.roof);
@@ -3617,6 +3629,97 @@ function blitEntity(e: Entity, els: EntityEls, palette: string, now: number, zoo
   }
 }
 
+// Stepped pixel-art contact shadow under a character's feet (art px, sits
+// behind the sprite canvas inside the entity wrapper).
+function FootShadow() {
+  const c = 'rgba(18,40,26,0.3)';
+  return (
+    <div aria-hidden className="absolute pointer-events-none" style={{ left: 1, top: SPRITE_H - 2, width: 14, height: 3 }}>
+      <div className="absolute" style={{ left: 2, top: 0, width: 10, height: 1, background: c }} />
+      <div className="absolute" style={{ left: 0, top: 1, width: 14, height: 1, background: c }} />
+      <div className="absolute" style={{ left: 2, top: 2, width: 10, height: 1, background: c }} />
+    </div>
+  );
+}
+
+// Ambient life: a few pixel butterflies drifting on looping paths over the
+// town. Purely decorative (no collisions), skipped for reduced motion.
+const BUTTERFLIES = [
+  { x: 16, y: 15, wing: '#fde68a', dark: '#d97706', dur: 17 },
+  { x: 23, y: 15, wing: '#f9a8d4', dark: '#db2777', dur: 21 },
+  { x: 33, y: 16, wing: '#bae6fd', dark: '#0284c7', dur: 19 },
+  { x: 8, y: 21, wing: '#fef3c7', dark: '#a16207', dur: 23 },
+  { x: 40, y: 20, wing: '#ddd6fe', dark: '#7c3aed', dur: 18 },
+];
+function Butterflies() {
+  if (reducedMotion) return null;
+  return (
+    <>
+      {BUTTERFLIES.map((b, i) => {
+        const r = (k: number) => Math.round((hash2(i * 17 + k, k * 5 + 3) - 0.5) * 56);
+        const xs = [0, r(1), r(2), r(3), r(4), 0];
+        const ys = [0, r(5) / 2, r(6) / 2, r(7) / 2, r(8) / 2, 0];
+        return (
+          <motion.div
+            key={i}
+            aria-hidden
+            className="absolute pointer-events-none"
+            style={{ left: b.x * TILE, top: b.y * TILE, zIndex: 75 }}
+            animate={{ x: xs, y: ys }}
+            transition={{ duration: b.dur, repeat: Infinity, ease: 'easeInOut', delay: i * 1.3 }}
+          >
+            {/* ground shadow stays below while the butterfly bobs above it */}
+            <div className="absolute" style={{ left: 2, top: 12, width: 3, height: 1, background: 'rgba(18,40,26,0.22)' }} />
+            <div className="bfly-bob">
+              <svg width={7} height={5} viewBox="0 0 7 5" shapeRendering="crispEdges" className="bfly-flap block" style={{ animationDelay: `${i * 0.07}s` }}>
+                <rect x={0} y={0} width={3} height={2} fill={b.wing} />
+                <rect x={1} y={2} width={2} height={2} fill={b.wing} />
+                <rect x={4} y={0} width={3} height={2} fill={b.wing} />
+                <rect x={4} y={2} width={2} height={2} fill={b.wing} />
+                <rect x={0} y={0} width={1} height={1} fill={b.dark} />
+                <rect x={6} y={0} width={1} height={1} fill={b.dark} />
+                <rect x={3} y={0} width={1} height={5} fill="#3f2a1e" />
+              </svg>
+            </div>
+          </motion.div>
+        );
+      })}
+    </>
+  );
+}
+
+// Title backdrop: the real town, painted once with the game's own tile and
+// building painters, slowly panning behind a dark scrim — the first screen
+// already shows the world instead of an empty black page.
+function TitleBackdrop() {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const m = MAPS.town;
+    const rows = m.rows;
+    c.width = rows[0].length * TILE * HD;
+    c.height = rows.length * TILE * HD;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(HD, 0, 0, HD, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    for (let y = 0; y < rows.length; y++)
+      for (let x = 0; x < rows[0].length; x++) paintTerrainTile(ctx, rows[y][x], x, y, m.kind, 0, rows);
+    for (const b of m.buildings) paintBuilding(ctx, b);
+    for (const d of m.decor) paintDecor(ctx, d, m.kind);
+  }, []);
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
+      <canvas ref={ref} className="pixelated title-pan absolute left-1/2 top-1/2" />
+      <div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 46% 62% at 50% 50%, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.84) 60%, rgba(11,15,20,0.66) 100%)' }}
+      />
+    </div>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    § 10 — UI COMPONENTS (Tailwind, pixel-styled)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -4267,10 +4370,11 @@ function TitleScreen({
       transition={{ duration: 0.5 }}
       className="absolute inset-0 z-50 bg-[#0b0f14] grid place-items-center p-4"
     >
-      <div className="absolute right-3 top-3">
+      <TitleBackdrop />
+      <div className="absolute right-3 top-3 z-10">
         <MuteButton muted={muted} onToggle={onToggleMute} />
       </div>
-      <div className="text-center">
+      <div className="relative z-10 text-center">
         <motion.p
           initial={{ y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -4310,11 +4414,11 @@ function TitleScreen({
         <motion.p
           animate={reducedMotion ? undefined : { opacity: [1, 0.25, 1] }}
           transition={{ repeat: Infinity, duration: 1.6 }}
-          className="mt-5 text-[8px] text-slate-500"
+          className="mt-5 text-[8px] text-slate-300"
         >
           PRESS ENTER / TAP TO START
         </motion.p>
-        <p className="mt-4 text-[7px] text-slate-600 leading-relaxed">
+        <p className="mt-4 text-[7px] text-slate-400 leading-relaxed">
           WASD / ARROWS — MOVE · E — INTERACT · SHIFT — RUN · M — BACKPACK
         </p>
         {/* Recruiter fast lane: the CV and the readable page are one click
@@ -4336,7 +4440,7 @@ function TitleScreen({
             ⚡ 30-SEC VERSION
           </button>
         </div>
-        <p className="mt-3 text-[7px] text-slate-500">NO TIME TO PLAY? THE CV IS ONE CLICK AWAY.</p>
+        <p className="mt-3 text-[7px] text-slate-400">NO TIME TO PLAY? THE CV IS ONE CLICK AWAY.</p>
       </div>
     </motion.div>
   );
@@ -5901,7 +6005,7 @@ function Game() {
     paintedRowsRef.current = rows;
   }, [mapId]);
 
-  // Water is the only animated terrain: each frame repaints just its tiles.
+  // Water and tall grass are the animated terrain: each frame repaints just their tiles.
   useEffect(() => {
     const ctx = mapCanvasRef.current?.getContext('2d');
     const rows = paintedRowsRef.current;
@@ -5910,6 +6014,7 @@ function Game() {
     for (let y = 0; y < rows.length; y++)
       for (let x = 0; x < rows[0].length; x++)
         if (rows[y][x] === 'W') paintWater(ctx, x, y, animFrame, rows);
+        else if (rows[y][x] === 't') paintTallGrass(ctx, x, y, animFrame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animFrame]);
 
@@ -6182,13 +6287,14 @@ function Game() {
               className="absolute left-0 top-0"
               style={{ width: SPRITE_W, height: SPRITE_H }}
             >
+              <FootShadow />
               <canvas
                 ref={(el) => {
                   npcElsRef.current[def.id] = { ...(npcElsRef.current[def.id] ?? { el: null }), canvas: el };
                 }}
                 width={SPRITE_W * HD}
                 height={SPRITE_H * HD}
-                className="pixelated block"
+                className="pixelated block relative"
                 style={{ width: SPRITE_W, height: SPRITE_H }}
               />
               {(def.important || emoteNpc === def.id) && (
@@ -6211,11 +6317,12 @@ function Game() {
             className="absolute left-0 top-0"
             style={{ width: SPRITE_W, height: SPRITE_H }}
           >
+            <FootShadow />
             <canvas
               ref={(el) => { playerElsRef.current.canvas = el; }}
               width={SPRITE_W * HD}
               height={SPRITE_H * HD}
-              className="pixelated block"
+              className="pixelated block relative"
               style={{ width: SPRITE_W, height: SPRITE_H }}
             />
             {inTallGrass && (
@@ -6251,6 +6358,8 @@ function Game() {
 
           {/* Soft cloud shadows drifting over the outdoor maps (CSS only; static
               under prefers-reduced-motion). Covers the forest ring too. */}
+          {mapId === 'town' && <Butterflies />}
+
           {isOutdoor(map) && (
             <div
               aria-hidden
@@ -6265,6 +6374,8 @@ function Game() {
             />
           )}
         </div>
+        {/* warm late-afternoon light and a soft vignette over the outdoor view */}
+        {isOutdoor(map) && <div aria-hidden className="world-grade absolute inset-0 pointer-events-none" />}
       </div>
 
       {/* ——— HUD ——— */}
@@ -6332,7 +6443,7 @@ function Game() {
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: -140, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                className="absolute inset-x-0 mx-auto w-fit top-16 md:top-4 md:left-auto md:right-40 md:mx-0 z-20"
+                className="absolute inset-x-0 mx-auto w-fit top-16 md:top-4 z-20"
               >
                 <div className="rpg-frame px-4 py-2 text-[10px]">{banner}</div>
               </motion.div>
