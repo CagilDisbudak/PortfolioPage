@@ -116,3 +116,67 @@ canvas {
     animation: none;
   }
 }
+
+/* Outdoor light: a faint warm wash from the top and a soft vignette, so the
+   town reads as lit by a late-afternoon sun rather than flat. */
+.world-grade {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(8, 12, 26, 0.3) 100%),
+    linear-gradient(180deg, rgba(255, 214, 150, 0.08) 0%, rgba(255, 214, 150, 0) 45%);
+}
+
+/* Butterflies: wings flap by squashing horizontally; the body bobs a pixel. */
+.bfly-flap {
+  transform-origin: 50% 50%;
+  animation: bfly-flap 0.32s steps(2, jump-none) infinite;
+}
+
+.bfly-bob {
+  animation: bfly-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bfly-flap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes bfly-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Title backdrop: the town canvas, large enough to cover any viewport while
+   it pans slowly left and right. */
+.title-pan {
+  width: max(140vw, calc(140vh * 1.77));
+  height: auto;
+  transform: translate(-50%, -50%);
+  animation: title-pan 48s ease-in-out infinite alternate;
+}
+
+@keyframes title-pan {
+  from {
+    transform: translate(-50%, -50%) translateX(-6%);
+  }
+  to {
+    transform: translate(-50%, -50%) translateX(6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bfly-flap,
+  .bfly-bob,
+  .title-pan {
+    animation: none;
+  }
+}
