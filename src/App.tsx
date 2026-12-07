@@ -9,13 +9,22 @@ import { motion, AnimatePresence, useMotionValue, useMotionTemplate, animate as 
 
 const portfolioData = {
   name: 'Çağıl Dişbudak',
-  role: 'Software Engineer · Backend, Full Stack & Game Dev',
-  tagline: 'Python backends, React interfaces and the occasional game — 4+ years of shipping.',
+  role: 'Software Engineer · Backend, Full Stack & AI',
+  tagline: 'Python backends, React frontends and agentic AI systems, from API design to Kubernetes. 4+ years in production.',
 
   about: [
-    'Software engineer with 4+ years of Python backends and React interfaces for EV charging, EV route planning and web search.',
-    'I build REST APIs, JWT auth, role-based access control and event-driven OCPP integrations with Django REST Framework, FastAPI and Flask, then ship them as containers on Docker and Kubernetes.',
-    'Games are the other half: C# and Unity at TaleWorlds, an Android runner, a real-time multiplayer board game, and this town.',
+    'Software engineer with 4+ years of production experience delivering Python backends and React frontends end to end, from API design to deployment on Docker and Kubernetes.',
+    'I focus on correctness and reliability: idempotent event processing, retries and rate limiting, JWT authentication with role-based access control, and owning the services I ship in production.',
+    'I build event-driven payment systems with Kafka, double-entry ledgers and sagas, and agentic AI platforms with LangGraph, RAG and MCP that keep humans in the loop. I use Claude Code daily, with human review on everything it writes.',
+  ],
+
+  // Headline numbers for the classic view's "at a glance" strip — the first
+  // thing a recruiter sees there. Keep each one traceable to the CV.
+  stats: [
+    { value: '4+ yrs', label: 'shipping to production' },
+    { value: '~2,320', label: 'tests in FinFlow Engine' },
+    { value: '16 ms', label: 'p95 at 100 concurrent users' },
+    { value: '8', label: 'RAG strategies in Nexus AI' },
   ],
 
   contact: {
@@ -31,27 +40,28 @@ const portfolioData = {
     // The HUD "party" — six companions with levels (shown as HP bars).
     party: [
       { name: 'PYTHON', abbr: 'PY', lv: 92, type: 'BACKEND', color: '#3b82f6' },
-      { name: 'JAVA', abbr: 'JV', lv: 85, type: 'BACKEND', color: '#f97316' },
+      { name: 'AGENT', abbr: 'AI', lv: 84, type: 'AI', color: '#a78bfa' },
       { name: 'DOCKER', abbr: 'DK', lv: 80, type: 'DEVOPS', color: '#38bdf8' },
-      { name: 'K8S', abbr: 'K8', lv: 74, type: 'DEVOPS', color: '#818cf8' },
+      { name: 'K8S', abbr: 'K8', lv: 76, type: 'DEVOPS', color: '#818cf8' },
       { name: 'POSTGRES', abbr: 'PG', lv: 82, type: 'DATA', color: '#22c55e' },
-      { name: 'REACT', abbr: 'RX', lv: 63, type: 'FRONTEND', color: '#2dd4bf' },
+      { name: 'REACT', abbr: 'RX', lv: 68, type: 'FRONTEND', color: '#2dd4bf' },
     ],
     groups: {
-      backend: { level: 'Expert', items: ['Python (Django · DRF · FastAPI · Flask)', 'REST APIs, JWT & RBAC', 'OCPP & event-driven webhooks', 'Elasticsearch & Redis'] },
-      devops: { level: 'Solid', items: ['Docker & Kubernetes', 'CI/CD pipelines', 'Microservices', 'Monitoring & incident support'] },
-      frontend: { level: 'Functional', items: ['React & TypeScript', 'Admin dashboards', 'Map & route views', 'HTML5 & CSS'] },
-      gamedev: { level: 'Hands-on', items: ['C# & Unity', 'Real-time multiplayer', 'Android builds', 'Canvas pixel art'] },
+      backend: { level: 'Expert', items: ['Python (Django · DRF · FastAPI · Flask)', 'REST APIs & webhooks', 'Idempotency, sagas & transactional outbox', 'JWT/OIDC auth & RBAC'] },
+      ai: { level: 'Advanced', items: ['LangGraph & LangChain agents', 'RAG (hybrid, reranking, corrective, GraphRAG)', 'MCP tools with human approval', 'LiteLLM, AWS Bedrock & Langfuse'] },
+      devops: { level: 'Solid', items: ['Docker, Kubernetes & Helm', 'Kafka & microservices', 'CI/CD pipelines', 'OpenTelemetry, Prometheus & Grafana'] },
+      data: { level: 'Solid', items: ['PostgreSQL', 'Redis', 'Elasticsearch', 'Qdrant'] },
+      frontend: { level: 'Functional', items: ['React & TypeScript', 'Admin dashboards', 'Map & route views', 'Canvas pixel art (this town)'] },
     },
     competencies: [
-      'REST API design with Django REST Framework, FastAPI & Flask',
-      'JWT authentication & role-based access control',
-      'Event-driven OCPP & webhook integrations',
-      'Microservices on Docker & Kubernetes',
-      'Search & caching with Elasticsearch and Redis',
-      'React & TypeScript dashboards and map views',
+      'End-to-end delivery: Python APIs to React dashboards to Kubernetes',
+      'Reliability: idempotency, retries, rate limiting, sagas & outbox',
+      'Event-driven systems with Kafka and OCPP webhooks',
+      'Security: JWT & OIDC, role-based access control, mTLS, Vault',
+      'Agentic AI with LangGraph, RAG and MCP, with a human in the loop',
+      'Production ownership: deploys, monitoring and incident response',
     ],
-    badges: ['Python', 'Django', 'DRF', 'FastAPI', 'Flask', 'React', 'TypeScript', 'Docker', 'Kubernetes', 'Elasticsearch', 'Redis', 'CI/CD', 'C#', 'Unity'],
+    badges: ['Python', 'Django', 'DRF', 'FastAPI', 'Flask', 'Kafka', 'PostgreSQL', 'Redis', 'Elasticsearch', 'Docker', 'Kubernetes', 'Helm', 'LangGraph', 'RAG', 'MCP', 'React', 'TypeScript'],
   },
 
   // Work history, newest first. Drives the CAREER HALL plaques, the RECRUITER
@@ -62,14 +72,15 @@ const portfolioData = {
       role: 'Software Engineer',
       company: 'Electrinn',
       period: 'Nov 2025 — Present',
-      summary: 'Django REST Framework APIs and React dashboards for EV charge-point management.',
+      summary: 'End-to-end features for an EV charging-station management platform: DRF APIs, React dashboards, Kubernetes.',
       highlights: [
-        'Develop DRF endpoints for charge-point management: station CRUD and detail views, ownership, claiming with ownership validation, station status and user sessions.',
-        'Implement multi-user access control with 4 operations (grant, revoke, drop, user removal) and a 5-step access-request lifecycle.',
-        'Secure every station and account operation with JWT (Bearer) authentication and role-based permission checks.',
-        'Handle OCPP events from chargers through event-driven webhook endpoints.',
-        'Build React and TypeScript admin dashboards, user-facing screens and map and route views on top of these APIs.',
-        'Containerize microservices with Docker, run them on Kubernetes and take part in deployment and configuration work.',
+        'Deliver features end to end, from Django REST Framework APIs to React and TypeScript admin dashboards, user screens and map views, through to deployment on Kubernetes.',
+        'Made OCPP webhook processing idempotent, so duplicate or re-sent charger events are applied only once.',
+        'Added retry handling and rate limiting to keep platform services stable under failures and traffic spikes.',
+        'Designed multi-user access control with 4 operations (grant, revoke, drop, user removal) and a 5-step access-request lifecycle, enforced by JWT and role-based permission checks.',
+        'Implemented station ownership and claiming with ownership validation, plus station status and user-session services.',
+        'Own production services: containerize with Docker, deploy releases on Kubernetes and handle incidents.',
+        'Use Claude Code daily to generate code and tests, reviewing AI output before it is merged.',
       ],
       color: '#22c55e',
     },
@@ -77,13 +88,11 @@ const portfolioData = {
       role: 'Software Engineer',
       company: 'Üstünova Mühendislik ve ARGE',
       period: 'Nov 2024 — Nov 2025',
-      summary: 'Server side of Chargepick, a live EV route-planning application.',
+      summary: 'Backend of Chargepick, a live EV route-planning app.',
       highlights: [
-        'Developed the server side of Chargepick, a live EV route-planning application.',
-        'Created route-optimization algorithms that plan charging-stop frequency and duration from battery state of charge.',
-        'Exposed real-time route and charging data through RESTful APIs built with FastAPI and Django.',
-        'Integrated external map and location APIs for accurate navigation and station suggestions.',
-        'Partnered with frontend and research teams on EV charging optimization.',
+        'Developed the backend of Chargepick, a live EV route-planning app, with FastAPI and Django REST APIs for real-time routing.',
+        'Created route-optimization algorithms that compute charging-stop frequency and duration from battery state of charge.',
+        'Integrated external map and location APIs and partnered with frontend and research teams on charging optimization.',
       ],
       color: '#f59e0b',
     },
@@ -94,11 +103,12 @@ const portfolioData = {
       summary: 'Python and Flask APIs for the Petal Search box, with Elasticsearch and Redis.',
       highlights: [
         "Built RESTful APIs with Python and Flask for the Petal Search box, part of Huawei's search engine.",
-        'Wrote Elasticsearch indexing and query logic for the product.',
-        'Added a Redis caching layer to speed up response times.',
-        'Authored unit and integration tests to keep releases reliable.',
-        'Provided production support through monitoring, debugging and incident resolution.',
-        'Shipped joint projects with frontend, QA and data teams through CI/CD pipelines.',
+        'Adapted the search box for multiple countries, regions and languages.',
+        'Wrote Elasticsearch indexing and query logic, and optimized search queries for lower latency.',
+        'Added a Redis caching layer to speed up responses.',
+        'Containerized services with Docker, deployed them on Kubernetes and shipped changes through CI/CD pipelines.',
+        'Authored unit and integration tests and API documentation for the services.',
+        'Owned production support: monitoring, debugging and incident resolution.',
       ],
       color: '#ef4444',
     },
@@ -125,6 +135,62 @@ const portfolioData = {
 
   projects: [
     {
+      title: 'FinFlow Engine',
+      subtitle: 'Event-driven banking & payment engine',
+      tech: ['Python', 'FastAPI', 'Django', 'Kafka', 'PostgreSQL', 'Kubernetes'],
+      github: 'https://github.com/CagilDisbudak/finflow-engine',
+      live: '',
+      blurb: 'A banking and payment engine simulation of 9 Python microservices on an append-only double-entry ledger, with payment sagas over Kafka.',
+      achievements: [
+        'Append-only double-entry ledger with DB-enforced balance and immutability rules, plus 8 automated reconciliation checks.',
+        'Payment sagas over Kafka with compensation, a transactional outbox, inbox de-duplication, retries with backoff, dead-letter queues and idempotency keys.',
+        'Fraud scoring (7 behavioural rules + Isolation Forest), multi-currency transfers with single-use FX quotes, and OIDC, RS256 JWT, RBAC, Vault and mTLS.',
+        '~2,320 tests against real PostgreSQL and Kafka and 11 scripted failure scenarios; 0% errors and 16 ms p95 at 100 concurrent users.',
+      ],
+      screenColor: '#22c55e',
+    },
+    {
+      title: 'Nexus AI Platform',
+      subtitle: 'Self-hosted, multi-tenant agentic AI platform',
+      tech: ['LangGraph', 'LiteLLM', 'MCP', 'Django', 'FastAPI', 'Qdrant'],
+      github: 'https://github.com/CagilDisbudak/nexus-ai-platform',
+      live: '',
+      blurb: 'Versioned LangGraph agents with crash recovery, a multi-agent SDLC team, and an MCP hub where every tool is reviewed.',
+      achievements: [
+        'LangGraph agents with PostgreSQL checkpoints and crash recovery, and an MCP hub with per-tool review.',
+        '8 RAG strategies (hybrid BM25 + Qdrant, reranking, RAG-Fusion, corrective RAG, GraphRAG on Neo4j) with cited answers and retrieval evals (Precision@K, MRR, NDCG).',
+        'LiteLLM gateway with fallbacks, jittered retries, circuit breakers, rate limits and token budgets; external writes need single-use human approval.',
+      ],
+      screenColor: '#a78bfa',
+    },
+    {
+      title: 'AgentOps AI',
+      subtitle: 'AI incident response with a human in the loop',
+      tech: ['LangGraph', 'LangChain', 'MCP', 'FastAPI', 'Kafka'],
+      github: 'https://github.com/CagilDisbudak/agentops-ai',
+      live: '',
+      blurb: 'Detects failures in microservices, finds the root cause from logs, metrics and runbooks, and applies a fix only after human approval.',
+      achievements: [
+        '10 Python microservices on FastAPI, Kafka and PostgreSQL; a LangGraph agent finds root causes with RAG over runbooks.',
+        'The AI stays read-only: fixes run only through an MCP server (13 tools) on allowlisted services after parameter-exact human approval, with an audit log.',
+        '~450 tests, 91% coverage.',
+      ],
+      screenColor: '#ef4444',
+    },
+    {
+      title: 'AI News Portal',
+      subtitle: 'Serverless AI-powered news portal',
+      tech: ['React', 'Vite', 'Tailwind CSS'],
+      github: 'https://github.com/CagilDisbudak/ai-news',
+      live: 'https://cagildisbudak.github.io/ai-news/',
+      blurb: 'Live news from 19 sources with automatic translation, reader mode, and FX forecasts with EWMA/GARCH models.',
+      achievements: [
+        'Aggregates 19 sources with automatic translation and a reader mode.',
+        'Live FX, gold and crypto rates with EWMA/GARCH forecasts.',
+      ],
+      screenColor: '#38bdf8',
+    },
+    {
       title: 'DragMate',
       subtitle: 'Multiplayer Chess & Backgammon Platform',
       tech: ['React', 'TypeScript', 'TailwindCSS', 'dnd-kit'],
@@ -136,7 +202,7 @@ const portfolioData = {
         'Designed a premium "liquid glass" UI with dynamic animations and responsive layouts.',
         'Built a robust drag-and-drop system using @dnd-kit/core for seamless gameplay.',
       ],
-      screenColor: '#38bdf8',
+      screenColor: '#60a5fa',
     },
     {
       title: 'Portfolio Town',
@@ -558,10 +624,16 @@ function drawMatrix(ctx: Ctx, rows: string[], palette: Record<string, string>, o
   }
 }
 
+// Grass greens, alternating per tile (GBA route-grass checkerboard). Shared
+// with the pond so its banks blend into the neighbouring grass exactly.
+const GRASS_A = '#78c65f';
+const GRASS_B = '#72bf5a';
+const grassTone = (tx: number, ty: number) => ((tx + ty) % 2 === 0 ? GRASS_A : GRASS_B);
+
 function paintGrass(ctx: Ctx, tx: number, ty: number) {
   const x = tx * TILE, y = ty * TILE;
   // Classic GBA route-grass checkerboard: two flat greens alternating per tile.
-  px(ctx, x, y, TILE, TILE, (tx + ty) % 2 === 0 ? '#79c860' : '#71bd58');
+  px(ctx, x, y, TILE, TILE, grassTone(tx, ty));
   const r = hash2(tx, ty);
   fine(ctx, x, y, (put) => {
     // short tufts: two dark strokes with a sunlit tip, deterministic per tile
@@ -729,55 +801,125 @@ function paintTree(ctx: Ctx, tx: number, ty: number) {
   ctx.drawImage(getTreeSprite(hash2(tx * 3, ty * 5) > 0.5), x, y - 8, TILE, TREE_ROWS.length);
 }
 
+// Pond tile, seen from above at the usual slight top-down angle: the NORTH
+// bank shows its earth face and throws a shadow onto the water; the south and
+// side banks are low sandy shores with shallows and foam. One flat base colour
+// (no per-tile checkerboard or seam lines) so the pond reads as a single body
+// of water, and outer corners are rounded off with grass.
 function paintWater(ctx: Ctx, tx: number, ty: number, frame: number, rows: string[]) {
   const x = tx * TILE, y = ty * TILE;
-  // Checkerboard water base (swaps with the animation frame, GBA-style ripple).
-  const checker = (tx + ty + frame) % 2 === 0;
-  px(ctx, x, y, TILE, TILE, checker ? '#3f97d9' : '#3d8fcc');
-  const isW = (xx: number, yy: number) => rows[yy]?.[xx] === 'W';
-  const off = frame % 2 === 0 ? 0 : 6;
-  const foamShift = frame % 2 === 0 ? 0 : 9;
+  const land = (xx: number, yy: number) => {
+    const c = rows[yy]?.[xx];
+    return c !== undefined && c !== 'W';
+  };
+  const n = land(tx, ty - 1), s = land(tx, ty + 1), w = land(tx - 1, ty), e = land(tx + 1, ty);
+  // every edge neighbour of this tile shares the opposite checker parity
+  const grass = grassTone(tx + 1, ty);
+  const grassEdge = '#4f9a3a';
+  const sand = '#e5cf9a', sandLit = '#f3e2b5', foam = '#e8f6fb';
+  const deep = '#3b8fd0', shallow = '#4fa3dc', shade = '#2f7bb8';
+  const odd = frame % 2 === 1;
+  px(ctx, x, y, TILE, TILE, deep);
   fine(ctx, x, y, (put) => {
-    // ripples: a bright crest over a darker trough, drifting with the frame
-    for (let i = 0; i < 4; i++) {
-      const rx = 4 + Math.floor(hash2(tx * 3 + i, ty * 7 + i) * 32);
-      const ry = 5 + ((Math.floor(hash2(tx * 9 + i, ty * 2 + i) * 36) + off) % 36);
-      put(rx, ry, 8, 1, '#7cc0ec');
-      put(rx + 2, ry - 1, 4, 1, '#a9daf6');
-      put(rx + 1, ry + 1, 6, 1, '#3681bd');
+    // mirror helper for the right-hand bank
+    const putR = (fx: number, fy: number, ww: number, hh: number, c: string) => put(FT - fx - ww, fy, ww, hh, c);
+
+    // faint large-scale tone variation, so open water isn't perfectly flat
+    for (let i = 0; i < 2; i++) {
+      const bx = 6 + Math.floor(hash2(tx * 13 + i, ty * 31) * 26);
+      const by = 12 + Math.floor(hash2(tx * 29, ty * 17 + i) * 24);
+      put(bx, by, 14, 3, '#3f95d6');
     }
-    // Neighbor-aware shoreline: sandy lip + animated foam dashes where the
-    // pond touches land, dark depth line along the bottom and inner sides.
-    if (!isW(tx, ty - 1)) {
-      put(0, 0, FT, 5, '#e5cf9a');
-      put(0, 5, FT, 1, '#c9b07a');
-      put(0, 6, FT, 2, '#bfe6f4');
-      for (let fx = foamShift; fx < FT; fx += 18) put(fx, 9, 8, 1, '#e8f6fb');
-    } else {
-      put(0, 0, FT, 1, '#5fb0e6');
+    // ripples: crest over trough, drifting a little each frame
+    for (let i = 0; i < 3; i++) {
+      const rx = 8 + Math.floor(hash2(tx * 3 + i, ty * 7 + i) * 28);
+      const ry = 14 + ((Math.floor(hash2(tx * 9 + i, ty * 2 + i) * 26) + (odd ? 3 : 0)) % 26);
+      put(rx, ry, 7, 1, '#7cc2ee');
+      put(rx + 2, ry - 1, 3, 1, '#b8e2f8');
+      put(rx + 1, ry + 1, 5, 1, '#3584c4');
     }
-    if (!isW(tx, ty + 1)) {
-      put(0, FT - 6, FT, 6, '#2b6ea6');
-      put(0, FT - 8, FT, 2, '#357fbd');
+    // an occasional sun glint that blinks with the animation frame
+    if (hash2(tx * 41 + frame, ty * 23) > 0.75) {
+      const gx = 10 + Math.floor(hash2(tx + frame, ty * 3) * 26);
+      const gy = 16 + Math.floor(hash2(tx * 5, ty + frame) * 20);
+      put(gx, gy, 3, 1, foam);
+      put(gx + 1, gy - 1, 1, 3, foam);
     }
-    if (!isW(tx - 1, ty)) {
-      put(0, 0, 5, FT, '#357fbd');
-      put(6, foamShift + 12, 1, 6, '#bfe6f4');
+    // lily pad with a notch and a lit rim, gently bobbing
+    if (hash2(tx * 53, ty * 29) > 0.9) {
+      const ly = 20 + (odd ? 1 : 0);
+      put(15, ly + 1, 18, 11, '#3f8f4f');
+      put(17, ly, 14, 13, '#3f8f4f');
+      put(18, ly + 2, 12, 8, '#4aa85c');
+      put(24, ly, 2, 6, deep); // notch
+      put(18, ly + 1, 5, 1, '#6cc47c');
+      put(19, ly + 12, 10, 1, '#2f7a3d');
     }
-    if (!isW(tx + 1, ty)) {
-      put(FT - 5, 0, 5, FT, '#357fbd');
-      put(FT - 7, FT - foamShift - 18, 1, 6, '#bfe6f4');
+
+    // shallows along the low shores
+    if (s) put(0, FT - 14, FT, 6, shallow);
+    if (w) put(0, 0, 10, FT, shallow);
+    if (e) putR(0, 0, 10, FT, shallow);
+
+    // west / east shores: grass, sand lip, animated foam
+    const side = (pp: typeof put) => {
+      pp(0, 0, 3, FT, grass);
+      pp(3, 0, 1, FT, grassEdge);
+      pp(4, 0, 3, FT, sand);
+      pp(4, 0, 1, FT, sandLit);
+      // foam stays clear of the north shade and the south sand (and never
+      // spills past the tile: fine() does not clip)
+      const top = n ? 16 : 0, bottom = s ? FT - 8 : FT;
+      for (let fy = top + (odd ? 8 : 2); fy + 6 <= bottom; fy += 14) pp(7, fy, 1, 6, foam);
+    };
+    if (w) side(put);
+    if (e) side(putR);
+
+    // south shore: foam line, sand, then the grass it meets
+    if (s) {
+      const l = w ? 10 : 0, r = e ? FT - 10 : FT;
+      for (let fx = l + (odd ? 8 : 2); fx + 7 <= r; fx += 14) put(fx, FT - 8, 7, 1, foam);
+      put(0, FT - 7, FT, 4, sand);
+      put(0, FT - 7, FT, 1, sandLit);
+      put(0, FT - 3, FT, 3, grass);
+      put(w ? 10 : 0, FT - 3, (e ? FT - 10 : FT) - (w ? 10 : 0), 1, grassEdge);
     }
-    if (hash2(tx * 53, ty * 29) > 0.92) {
-      // lily pad with a notch and a lit rim, gently bobbing with the frame
-      const ly = 18 + (frame % 2 === 0 ? 0 : 2);
-      put(14, ly + 1, 20, 13, '#3f8f4f');
-      put(16, ly, 16, 15, '#3f8f4f');
-      put(17, ly + 2, 14, 10, '#4aa85c');
-      put(24, ly, 2, 7, checker ? '#3f97d9' : '#3d8fcc'); // notch
-      put(17, ly + 1, 6, 1, '#6cc47c');
-      put(19, ly + 14, 11, 1, '#2f7a3d');
+
+    // north bank: grass overhang, earth face, shadow cast onto the water
+    if (n) {
+      // the earth face and its shadow stop where a side bank begins
+      const l = w ? 4 : 0, r = e ? FT - 4 : FT;
+      put(0, 0, FT, 5, grass);
+      put(l, 5, r - l, 1, grassEdge);
+      put(l, 6, r - l, 4, '#a8875a');
+      put(l, 6, r - l, 1, '#bf9d6c');
+      put(l, 10, r - l, 1, '#7d603b');
+      put(l, 11, r - l, 4, shade);
+      put(l, 15, r - l, 1, '#3487c8');
     }
+
+    // round the outer corners with grass (stair-stepped, pixel-art style)
+    const roundTop = (pp: typeof put) => {
+      pp(0, 5, 9, 3, grass);
+      pp(0, 8, 6, 3, grass);
+      pp(0, 11, 4, 4, grass);
+      pp(9, 5, 1, 3, grassEdge);
+      pp(6, 8, 3, 3, '#a8875a');
+      pp(4, 11, 3, 4, '#a8875a');
+      pp(4, 15, 3, 3, sand);
+    };
+    const roundBottom = (pp: typeof put) => {
+      pp(0, FT - 7, 8, 4, grass);
+      pp(0, FT - 10, 6, 3, grass);
+      pp(0, FT - 13, 4, 3, grass);
+      pp(8, FT - 7, 2, 4, sand);
+      pp(6, FT - 10, 2, 3, sand);
+      pp(4, FT - 13, 2, 3, sand);
+    };
+    if (n && w) roundTop(put);
+    if (n && e) roundTop(putR);
+    if (s && w) roundBottom(put);
+    if (s && e) roundBottom(putR);
   });
 }
 
@@ -2045,7 +2187,7 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
     npc_mentor: () => ({
       speaker: 'MENTOR',
       pages: flatten([
-        `${d.name} has 4+ years in software: backend APIs, web search, EV charging and route planning, plus game development.`,
+        `${d.name} has 4+ years in software: backend APIs, web search, EV charging and route planning, event-driven payments and agentic AI.`,
         `There are ${d.experience.length} plaques on this wall, newest on the left. Stand below one and press E to read it.`,
       ]),
     }),
@@ -2154,7 +2296,7 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 type Move = { name: string; power: [number, number] };
-// weakTo lists party skill types (BACKEND / DEVOPS / DATA / FRONTEND) that hit
+// weakTo lists party skill types (BACKEND / DEVOPS / DATA / FRONTEND / AI) that hit
 // this bug for 1.5x damage, so picking the right skill from PARTY pays off.
 type BugSpecies = { id: string; name: string; color: string; accent: string; dark: string; maxHp: number; power: [number, number]; intro: string; weakTo?: string[] };
 
@@ -2162,10 +2304,10 @@ const BUG_SPECIES: BugSpecies[] = [
   // Town tall grass — the common starters
   { id: 'syntax', name: 'SYNTAX BUG', color: '#ef4444', accent: '#fecaca', dark: '#7f1d1d', maxHp: 26, power: [3, 7], intro: 'A wild SYNTAX BUG appeared!', weakTo: ['BACKEND'] },
   { id: 'null', name: 'NULL BUG', color: '#a78bfa', accent: '#ede9fe', dark: '#4c1d95', maxHp: 30, power: [4, 8], intro: 'A wild NULL BUG appeared out of nowhere!', weakTo: ['DATA'] },
-  { id: 'merge', name: 'MERGE CONFLICT', color: '#22c55e', accent: '#dcfce7', dark: '#14532d', maxHp: 34, power: [4, 9], intro: 'A wild MERGE CONFLICT blocks the path!', weakTo: ['DEVOPS'] },
+  { id: 'merge', name: 'MERGE CONFLICT', color: '#22c55e', accent: '#dcfce7', dark: '#14532d', maxHp: 34, power: [4, 9], intro: 'A wild MERGE CONFLICT blocks the path!', weakTo: ['DEVOPS', 'AI'] },
   { id: 'race', name: 'RACE CONDITION', color: '#fbbf24', accent: '#fef9c3', dark: '#78350f', maxHp: 28, power: [3, 8], intro: 'A wild RACE CONDITION flickers into view!', weakTo: ['DATA'] },
   // Debug Meadow (north route)
-  { id: 'offbyone', name: 'OFF-BY-ONE', color: '#22d3ee', accent: '#cffafe', dark: '#0e7490', maxHp: 24, power: [3, 7], intro: 'A wild OFF-BY-ONE skittered in — one step too far!', weakTo: ['FRONTEND'] },
+  { id: 'offbyone', name: 'OFF-BY-ONE', color: '#22d3ee', accent: '#cffafe', dark: '#0e7490', maxHp: 24, power: [3, 7], intro: 'A wild OFF-BY-ONE skittered in — one step too far!', weakTo: ['FRONTEND', 'AI'] },
   { id: 'memleak', name: 'MEMORY LEAK', color: '#84cc16', accent: '#ecfccb', dark: '#3f6212', maxHp: 33, power: [4, 8], intro: 'A wild MEMORY LEAK is slowly spreading!', weakTo: ['BACKEND'] },
   // Tangled Forest (deep region — tougher)
   { id: 'stackoverflow', name: 'STACK OVERFLOW', color: '#f97316', accent: '#fed7aa', dark: '#7c2d12', maxHp: 40, power: [5, 9], intro: 'A wild STACK OVERFLOW towers over you!', weakTo: ['DEVOPS'] },
@@ -2175,7 +2317,7 @@ const BUG_SPECIES: BugSpecies[] = [
 // The GYM LEADER's team. Never found in tall grass and can't be caught, so
 // they stay out of the BUGDEX; ?sheet=1 shows them in their own row.
 const BOSS_SPECIES: BugSpecies[] = [
-  { id: 'scopecreep', name: 'SCOPE CREEP', color: '#7c3aed', accent: '#ddd6fe', dark: '#1e1033', maxHp: 34, power: [5, 9], intro: '', weakTo: ['FRONTEND', 'DATA'] },
+  { id: 'scopecreep', name: 'SCOPE CREEP', color: '#7c3aed', accent: '#ddd6fe', dark: '#1e1033', maxHp: 34, power: [5, 9], intro: '', weakTo: ['FRONTEND', 'DATA', 'AI'] },
   { id: 'outage', name: 'PROD OUTAGE', color: '#dc2626', accent: '#fee2e2', dark: '#2a0a0a', maxHp: 40, power: [5, 9], intro: '', weakTo: ['BACKEND'] },
   { id: 'monolith', name: 'LEGACY MONOLITH', color: '#8b90a0', accent: '#c9ccd6', dark: '#1f2430', maxHp: 46, power: [6, 10], intro: '', weakTo: ['DEVOPS'] },
 ];
@@ -2240,7 +2382,7 @@ const ENCOUNTER_TABLES: Record<string, string[]> = {
 
 const SKILL_MOVES: Record<string, Move[]> = {
   PYTHON: [{ name: 'REFACTOR', power: [5, 9] }, { name: 'LIST COMPREHENSION', power: [4, 8] }, { name: 'ASYNC AWAIT', power: [6, 10] }],
-  JAVA: [{ name: 'DEPENDENCY INJECTION', power: [5, 9] }, { name: 'ENTERPRISE PATTERN', power: [6, 10] }, { name: 'GARBAGE COLLECT', power: [4, 8] }],
+  AGENT: [{ name: 'RAG RETRIEVE', power: [5, 9] }, { name: 'MCP TOOL CALL', power: [6, 10] }, { name: 'HUMAN APPROVAL', power: [4, 8] }],
   DOCKER: [{ name: 'CONTAINERIZE', power: [5, 9] }, { name: 'MULTI-STAGE BUILD', power: [6, 10] }, { name: 'COMPOSE UP', power: [4, 8] }],
   K8S: [{ name: 'AUTO-SCALE', power: [5, 9] }, { name: 'ROLLING UPDATE', power: [4, 8] }, { name: 'POD RESTART', power: [6, 10] }],
   POSTGRES: [{ name: 'INDEX SCAN', power: [5, 9] }, { name: 'ACID COMMIT', power: [6, 10] }, { name: 'QUERY OPTIMIZE', power: [4, 8] }],
@@ -2411,30 +2553,31 @@ const MATRIX_ART: Record<string, MatrixArt> = {
     ],
     palette: { O: '#1b2e52', D: '#2b5d8c', B: '#3776ab', L: '#5d9fd6', H: '#a9d6f5', Y: '#ffd43b', G: '#cf9e2b', W: '#ffea9a', E: '#f0f6fc', P: '#f473a8' },
   },
-  skill_JAVA: {
+  // AGENT — a small LangGraph robot: antenna, screen face, approval light on the chest.
+  skill_AGENT: {
     rows: [
-      '...........S............',
-      '.......S....S..S........',
-      '........s..s..s.........',
-      '.......s....s..s........',
-      '......OOOOOOOOOO........',
-      '.....OLLbbbbbbBBO.......',
-      '.....OHHCCCCCCccO.......',
-      '.....OHHCCCCCCccO.......',
-      '.....OHHCCCCCCccOOOO....',
-      '.....OHHOOCCOOccOcccO...',
-      '.....OHpCCCCCCpcO..OcO..',
-      '.....OCCCOCCOcccO..OcO..',
-      '.....OCCCCOOCcccOcccO...',
-      '.....OCCCCCCCcccOOOO....',
-      '.....OCCCCCCCcccO.......',
-      '.....OccccccccccO.......',
-      '......OOOOOOOOOO........',
-      '.......OCO..OcO.........',
-      '.......OOO..OOO.........',
+      '........................',
+      '...........A............',
+      '..........AAA...........',
+      '...........O............',
+      '.......OOOOOOOOOO.......',
+      '......OWLLLLLLLLBO......',
+      '......OLSSSSSSSSBO......',
+      '......OLSESSSSESBO......',
+      '......OLSSSSSSSSBO......',
+      '......OLSSEEEESSBO......',
+      '......OBBBBBBBBBDO......',
+      '.......OOOOOOOOOO.......',
+      '....OO.OLLLLLLBDO.OO....',
+      '...OLBOOLAABBBBDOOBDO...',
+      '...ODDOOLBBBBBBDOODDO...',
+      '....OO.OLBBBBBBDO.OO....',
+      '.......OODDDDDDOO.......',
+      '........OBO..OBO........',
+      '........OOO..OOO........',
       '........................',
     ],
-    palette: { O: '#3b1c0f', H: '#fffbf0', C: '#f5f0e6', c: '#d9c9ab', L: '#a3492a', b: '#7c2d12', B: '#571c0b', S: '#eef4f4', s: '#c2d2d4', p: '#efb2a0' },
+    palette: { O: '#1c1233', W: '#ede9fe', L: '#a78bfa', B: '#7c3aed', D: '#4c1d95', S: '#0f172a', E: '#5eead4', A: '#fbbf24' },
   },
   skill_DOCKER: {
     rows: [
@@ -2766,7 +2909,7 @@ function finishBugSprite(id: string, c: HTMLCanvasElement): HTMLCanvasElement {
 /* ═══════════════════════════════════════════════════════════════════════════
    § 6C — SKILL CREATURES (original designs, one per party member)
    Each skill fights as its own little creature instead of a generic stand-in —
-   a snake for PYTHON, a mug for JAVA, a whale for DOCKER, etc. These are
+   a snake for PYTHON, a robot for AGENT, a whale for DOCKER, etc. These are
    original silhouettes only loosely evoking the public idea behind each skill
    (snake↔Python, elephant↔Postgres…), not reproductions of any brand's logo art.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -2798,14 +2941,11 @@ function paintPythonCreature(ctx: Ctx) {
   px(ctx, 11, 12, 1, 2, '#ef4444');
 }
 
-function paintJavaCreature(ctx: Ctx) {
-  paintCritterBase(ctx, '#f5f0e6', '#7c2d12', '#ea580c');
-  // mug handle
-  px(ctx, 18, 8, 3, 5, '#7c2d12');
-  px(ctx, 19, 9, 2, 3, '#f5f0e6');
-  // steam wisps
-  px(ctx, 8, 1, 2, 2, '#e5e7eb');
-  px(ctx, 12, 0, 2, 2, '#e5e7eb');
+function paintAgentCreature(ctx: Ctx) {
+  paintCritterBase(ctx, '#a78bfa', '#4c1d95', '#5eead4');
+  // antenna with a lit tip
+  px(ctx, 11, 1, 1, 3, '#4c1d95');
+  px(ctx, 10, 0, 3, 1, '#fbbf24');
 }
 
 function paintDockerCreature(ctx: Ctx) {
@@ -2861,7 +3001,7 @@ function paintReactCreature(ctx: Ctx) {
 
 const SKILL_CREATURE_PAINTERS: Record<string, (ctx: Ctx) => void> = {
   PYTHON: paintPythonCreature,
-  JAVA: paintJavaCreature,
+  AGENT: paintAgentCreature,
   DOCKER: paintDockerCreature,
   K8S: paintK8sCreature,
   POSTGRES: paintPostgresCreature,
@@ -3026,6 +3166,14 @@ type MusicTrackDef = {
 
 // Chord stabs on beats 2 and 4 of a bar of eighths.
 const stabs = (...chords: number[][]) => chords.flatMap((c) => [null, null, c, null, null, null, c, null]);
+// Town theme A-section bass (root · octave · fifth · octave) and stabs, reused twice.
+const OW_BASS_A: (number | null)[] = [
+  0, null, 12, null, 7, null, 12, null,
+  -3, null, 9, null, 4, null, 9, null,
+  -7, null, 5, null, 0, null, 5, null,
+  -5, null, 7, null, 2, null, 7, null,
+];
+const OW_STABS_A = stabs([-12, -8, -5], [-12, -8, -3], [-12, -7, -3], [-13, -10, -5]);
 
 const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
   // Town theme: an easygoing F major tune over I-vi-IV-V, soft stabs and hats.
@@ -3034,6 +3182,7 @@ const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
     lead: 349.23, // F4
     bass: 87.31, // F2
     melody: [
+      // A — I vi IV V, twice
       7, null, 4, 5, 7, null, 12, null,
       9, null, 7, 5, 4, null, 2, null,
       5, null, 2, 5, 9, null, 7, 5,
@@ -3042,16 +3191,34 @@ const MUSIC_TRACKS: Record<MusicTrack, MusicTrackDef> = {
       16, null, 14, 12, 9, null, 12, null,
       17, null, 14, 12, 14, null, 9, null,
       11, null, 12, null, 7, null, null, null,
+      // B — IV V iii vi ii V I V: lifts to the upper octave, then walks home
+      12, null, 9, null, 5, null, 9, 12,
+      14, null, 11, null, 7, null, 11, 14,
+      16, null, 14, 12, 11, null, 7, null,
+      9, null, 12, null, 16, null, null, null,
+      14, null, 12, 9, 5, null, 9, null,
+      7, null, 11, null, 14, null, 12, 11,
+      12, null, 7, null, 4, null, 7, 9,
+      11, null, 14, null, 7, null, null, null,
     ],
     bassline: [
-      0, null, 12, null, 7, null, 12, null,
-      -3, null, 9, null, 4, null, 9, null,
+      ...OW_BASS_A, ...OW_BASS_A,
       -7, null, 5, null, 0, null, 5, null,
       -5, null, 7, null, 2, null, 7, null,
+      -8, null, 4, null, -1, null, 4, null,
+      -3, null, 9, null, 4, null, 9, null,
+      -10, null, 2, null, -3, null, 2, null,
+      -5, null, 7, null, 2, null, 7, null,
+      0, null, 12, null, 7, null, 12, null,
+      -5, null, 7, null, -5, -3, -1, null, // walk C-D-E back up to F
     ],
-    // F, Dm, Bb, C voiced close around F3-D4
-    chords: stabs([-12, -8, -5], [-12, -8, -3], [-12, -7, -3], [-13, -10, -5]),
-    drums: 'kh.hkh.h',
+    // F, Dm, Bb, C (A) then Bb, C, Am, Dm, Gm, C, F, C (B), voiced close around F3-D4
+    chords: [
+      ...OW_STABS_A, ...OW_STABS_A,
+      ...stabs([-12, -7, -3], [-13, -10, -5], [-13, -8, -5], [-12, -8, -3], [-10, -7, -3], [-13, -10, -5], [-12, -8, -5], [-13, -10, -5]),
+    ],
+    // eighth-note hats with an open-feel snare on the backbeat, and a fill at the end of each 8 bars
+    drums: 'kh.hshkh'.repeat(7) + 'khshssss' + 'kh.hshkh'.repeat(7) + 'kshsskss',
   },
   // Wild battle: an A minor riff over a pedal, climbing each bar, with a backbeat.
   battle: {
@@ -3148,6 +3315,9 @@ class SFX {
   private noiseBuffer: AudioBuffer | null = null;
   private step = 0;
   private nextNoteTime = 0;
+  // Per-track nodes: echo send for the lead, and everything to tear down on stop.
+  private echoIn: GainNode | null = null;
+  private musicNodes: AudioNode[] = [];
 
   // 25% duty pulse: rounder and softer than a plain square wave
   private pulse(ctx: AudioContext): PeriodicWave {
@@ -3161,21 +3331,56 @@ class SFX {
     return this.pulseWave;
   }
 
-  private playAt(freq: number, dur: number, type: OscillatorType | 'pulse', vol: number, at: number) {
+  // One voice: oscillator -> envelope -> stereo position -> music bus (and
+  // optionally the echo send). The envelope has a short attack, a quick decay
+  // to a sustain level and a release, so held notes sing instead of plinking.
+  // Notes longer than ~0.4s get a delayed, gentle vibrato.
+  private playAt(
+    freq: number,
+    dur: number,
+    type: OscillatorType | 'pulse',
+    vol: number,
+    at: number,
+    opts: { pan?: number; echo?: boolean; sustain?: number } = {},
+  ) {
     const ctx = this.ctx;
+    const bus = this.musicGain;
     if (!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     if (type === 'pulse') osc.setPeriodicWave(this.pulse(ctx));
     else osc.type = type;
     osc.frequency.setValueAtTime(freq, at);
+    const sustain = vol * (opts.sustain ?? 0.7);
+    const release = Math.min(0.06, dur * 0.3);
     gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(vol, at + 0.01);
+    gain.gain.exponentialRampToValueAtTime(vol, at + 0.008);
+    gain.gain.exponentialRampToValueAtTime(Math.max(sustain, 0.0002), at + 0.008 + Math.min(0.09, dur * 0.4));
+    gain.gain.setValueAtTime(Math.max(sustain, 0.0002), at + dur - release);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    // Route music voices through the per-track master gain so stopMusic can
-    // silence the whole loop (including the ~130ms lookahead already queued)
-    // in one ramp; SFX one-shots still go straight to the destination.
-    osc.connect(gain).connect(this.musicGain ?? ctx.destination);
+    let lfo: OscillatorNode | null = null;
+    if (dur > 0.4) {
+      lfo = ctx.createOscillator();
+      const depth = ctx.createGain();
+      lfo.frequency.setValueAtTime(5.5, at);
+      depth.gain.setValueAtTime(0, at);
+      depth.gain.linearRampToValueAtTime(freq * 0.007, at + 0.3);
+      lfo.connect(depth).connect(osc.frequency);
+      lfo.start(at);
+      lfo.stop(at + dur + 0.02);
+    }
+    let out: AudioNode = gain;
+    if (opts.pan && ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner();
+      p.pan.setValueAtTime(opts.pan, at);
+      gain.connect(p);
+      out = p;
+    }
+    // Music voices route through the per-track bus so stopMusic can silence the
+    // whole loop (including the ~130ms lookahead already queued) in one ramp.
+    osc.connect(gain);
+    out.connect(bus ?? ctx.destination);
+    if (opts.echo && this.echoIn) out.connect(this.echoIn);
     osc.start(at);
     osc.stop(at + dur + 0.02);
   }
@@ -3231,11 +3436,16 @@ class SFX {
       const at = this.nextNoteTime;
       const i = this.step % t.melody.length;
       const m = t.melody[i];
-      if (m !== null) this.playAt(t.lead * 2 ** (m / 12), stepDur * 0.9, 'pulse', 0.032, at);
+      if (m !== null) {
+        // legato: a melody note rings on through the rests that follow it
+        let len = 1;
+        while (len < 4 && t.melody[(i + len) % t.melody.length] === null) len++;
+        this.playAt(t.lead * 2 ** (m / 12), stepDur * (len - 0.15), 'pulse', 0.03, at, { pan: 0.12, echo: true });
+      }
       const b = t.bassline[i % t.bassline.length];
-      if (b !== null) this.playAt(t.bass * 2 ** (b / 12), stepDur * 1.4, 'triangle', 0.055, at);
+      if (b !== null) this.playAt(t.bass * 2 ** (b / 12), stepDur * 1.3, 'triangle', 0.06, at, { sustain: 0.8 });
       const chord = t.chords?.[i % t.chords.length];
-      if (chord) for (const n of chord) this.playAt(t.lead * 2 ** (n / 12), stepDur * 1.6, 'pulse', 0.011, at);
+      if (chord) chord.forEach((n, k) => this.playAt(t.lead * 2 ** (n / 12), stepDur * 1.5, 'pulse', 0.009, at, { pan: -0.25 + k * 0.1, sustain: 0.5 }));
       const hit = t.drums?.[i % t.drums.length];
       if (hit && hit !== '.') this.drum(hit, at);
       this.nextNoteTime += stepDur;
@@ -3250,9 +3460,37 @@ class SFX {
     if (this.musicTrack === track && this.musicTimer !== null) return;
     this.stopMusic();
     this.musicTrack = track;
+    const now = ctx.currentTime;
+    // bus: voices -> musicGain (fade in) -> soft lowpass -> gentle compressor -> out
     this.musicGain = ctx.createGain();
-    this.musicGain.gain.setValueAtTime(0.9, ctx.currentTime);
-    this.musicGain.connect(ctx.destination);
+    this.musicGain.gain.setValueAtTime(0.0001, now);
+    this.musicGain.gain.exponentialRampToValueAtTime(0.9, now + 0.8);
+    const tone = ctx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.setValueAtTime(6200, now);
+    tone.Q.setValueAtTime(0.4, now);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-20, now);
+    comp.knee.setValueAtTime(12, now);
+    comp.ratio.setValueAtTime(3, now);
+    comp.attack.setValueAtTime(0.01, now);
+    comp.release.setValueAtTime(0.25, now);
+    this.musicGain.connect(tone).connect(comp).connect(ctx.destination);
+    // dotted-eighth echo on the lead, darkened a little on each repeat
+    const stepDur = 60 / MUSIC_TRACKS[track].bpm / 2;
+    this.echoIn = ctx.createGain();
+    const delay = ctx.createDelay(1);
+    delay.delayTime.setValueAtTime(stepDur * 1.5, now);
+    const feedback = ctx.createGain();
+    feedback.gain.setValueAtTime(0.28, now);
+    const damp = ctx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.setValueAtTime(2600, now);
+    const wet = ctx.createGain();
+    wet.gain.setValueAtTime(0.22, now);
+    this.echoIn.connect(delay).connect(damp).connect(wet).connect(this.musicGain);
+    damp.connect(feedback).connect(delay);
+    this.musicNodes = [tone, comp, this.echoIn, delay, feedback, damp, wet];
     this.step = 0;
     this.nextNoteTime = ctx.currentTime + 0.06;
     this.musicTimer = window.setInterval(this.scheduler, 25);
@@ -3264,6 +3502,7 @@ class SFX {
       this.musicTimer = null;
     }
     this.musicTrack = null;
+    this.echoIn = null;
     // Fade the master node to zero over 30ms so already-queued lookahead notes
     // are cut cleanly (no click), then disconnect it.
     const g = this.musicGain;
@@ -3277,11 +3516,14 @@ class SFX {
       } catch {
         /* ignore */
       }
+      const nodes = this.musicNodes;
       window.setTimeout(() => {
-        try {
-          g.disconnect();
-        } catch {
-          /* ignore */
+        for (const node of [g, ...nodes]) {
+          try {
+            node.disconnect();
+          } catch {
+            /* ignore */
+          }
         }
       }, 80);
     }
@@ -3657,7 +3899,7 @@ function Backpack({
             <div>
               {Object.entries(portfolioData.skills.groups).map(([k, g]) => (
                 <div key={k} className="mb-3">
-                  <p className="text-[10px]">{k.toUpperCase()} <span className="text-amber-600">[{g.level}]</span></p>
+                  <p className="text-[10px]">{k === 'ai' ? 'AI & LLM' : k.toUpperCase()} <span className="text-amber-600">[{g.level}]</span></p>
                   <p className="text-[9px] mt-0.5">{g.items.join(' · ')}</p>
                 </div>
               ))}
@@ -3842,8 +4084,11 @@ function ClassicView({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-3">
-          <a href={cvHref} download={d.contact.cvFile} className="px-4 py-2.5 rounded bg-amber-400 text-[#1a1526] font-semibold text-sm hover:bg-amber-300">
-            ⬇ Download CV (PDF)
+          <a href={cvHref} target="_blank" rel="noopener" className="px-4 py-2.5 rounded bg-amber-400 text-[#1a1526] font-semibold text-sm hover:bg-amber-300">
+            📄 View CV
+          </a>
+          <a href={cvHref} download="Cagil-Disbudak-CV.pdf" className="px-4 py-2.5 rounded border border-amber-400/60 text-amber-300 text-sm hover:bg-[#1c2233]" aria-label="Download CV as PDF">
+            ⬇ PDF
           </a>
           <a href={`mailto:${d.contact.email}`} className="px-4 py-2.5 rounded border border-[#3d4663] text-slate-200 text-sm hover:bg-[#1c2233]">
             ✉ {d.contact.email}
@@ -3854,6 +4099,16 @@ function ClassicView({ onClose }: { onClose: () => void }) {
             </a>
           ))}
         </div>
+
+        <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {d.stats.map((st) => (
+            <div key={st.label} className="rounded border border-[#3d4663] bg-[#11151f] px-3 py-3">
+              <dt className="sr-only">{st.label}</dt>
+              <dd className="text-xl sm:text-2xl font-bold text-amber-300 leading-none">{st.value}</dd>
+              <dd className="mt-1.5 text-[11px] text-slate-400 leading-snug">{st.label}</dd>
+            </div>
+          ))}
+        </dl>
 
         <section className="mt-9">
           <Chip>ABOUT</Chip>
@@ -3904,7 +4159,7 @@ function ClassicView({ onClose }: { onClose: () => void }) {
             {Object.entries(d.skills.groups).map(([k, g]) => (
               <div key={k} className="rounded border border-[#3d4663] p-3">
                 <p className="text-white font-semibold text-sm capitalize">
-                  {k} <span className="text-amber-400 text-xs">· {g.level}</span>
+                  {k === 'ai' ? 'AI & LLM' : k} <span className="text-amber-400 text-xs">· {g.level}</span>
                 </p>
                 <ul className="mt-2 space-y-1 text-slate-300 text-xs leading-relaxed">
                   {g.items.map((it) => (
@@ -4034,6 +4289,7 @@ function TitleScreen({
           TOWN
         </motion.h1>
         <p className="mt-3 text-[8px] sm:text-[9px] text-slate-400">A PLAYABLE PORTFOLIO — {portfolioData.role.toUpperCase()}</p>
+        <p className="mt-2 text-[7px] sm:text-[8px] text-teal-300 leading-relaxed">4+ YRS · PYTHON · KAFKA · KUBERNETES · AGENTIC AI</p>
         <canvas ref={spriteRef} width={SPRITE_W * HD} height={SPRITE_H * HD} className="pixelated mx-auto mt-6 w-24 h-[120px]" />
         <div className="mt-6 inline-block rpg-frame-dark px-6 py-4 text-left">
           {options.map((o, i) => (
@@ -4061,12 +4317,26 @@ function TitleScreen({
         <p className="mt-4 text-[7px] text-slate-600 leading-relaxed">
           WASD / ARROWS — MOVE · E — INTERACT · SHIFT — RUN · M — BACKPACK
         </p>
-        <button
-          onClick={onClassicView}
-          className="mt-5 text-[9px] text-amber-300 hover:text-amber-200 underline underline-offset-4 decoration-dotted"
-        >
-          In a hurry? View as a classic CV page →
-        </button>
+        {/* Recruiter fast lane: the CV and the readable page are one click
+            away before anyone has to learn the controls. */}
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href={import.meta.env.BASE_URL + portfolioData.contact.cvFile}
+            target="_blank"
+            rel="noopener"
+            className="rpg-frame-dark px-4 py-3 text-[9px] !text-[#1a1526] !bg-amber-400 hover:!bg-amber-300"
+            aria-label="Open CV as PDF in a new tab"
+          >
+            📄 VIEW CV
+          </a>
+          <button
+            onClick={onClassicView}
+            className="rpg-frame-dark px-4 py-3 text-[9px] text-amber-300 hover:brightness-125"
+          >
+            ⚡ 30-SEC VERSION
+          </button>
+        </div>
+        <p className="mt-3 text-[7px] text-slate-500">NO TIME TO PLAY? THE CV IS ONE CLICK AWAY.</p>
       </div>
     </motion.div>
   );
@@ -5978,6 +6248,22 @@ function Game() {
               </div>
             ))}
           </AnimatePresence>
+
+          {/* Soft cloud shadows drifting over the outdoor maps (CSS only; static
+              under prefers-reduced-motion). Covers the forest ring too. */}
+          {isOutdoor(map) && (
+            <div
+              aria-hidden
+              className="cloud-shadows absolute pointer-events-none"
+              style={{
+                left: -OUTDOOR_PAD * TILE,
+                top: -OUTDOOR_PAD * TILE,
+                width: (map.rows[0].length + OUTDOOR_PAD * 2) * TILE,
+                height: (map.rows.length + OUTDOOR_PAD * 2) * TILE,
+                zIndex: 80,
+              }}
+            />
+          )}
         </div>
       </div>
 
@@ -5995,6 +6281,15 @@ function Game() {
               >
                 🎒 BACKPACK <span className="hidden sm:inline text-slate-400">[M]</span>
               </button>
+              <a
+                href={import.meta.env.BASE_URL + portfolioData.contact.cvFile}
+                target="_blank"
+                rel="noopener"
+                className="rpg-frame-dark px-3 py-2 text-[9px] !text-[#1a1526] !bg-amber-400 hover:!bg-amber-300"
+                aria-label="Open CV as PDF in a new tab"
+              >
+                📄 CV
+              </a>
             </div>
             {badges.length > 0 && (
               <div className="rpg-frame-dark px-2 py-1 text-[8px] text-amber-300" title={badges.join(', ')}>
