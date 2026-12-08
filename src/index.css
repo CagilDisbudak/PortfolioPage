@@ -90,8 +90,21 @@ canvas {
 
 /* Cloud shadows over the town: a few soft, low-contrast blobs on a repeating
    tile that drifts slowly diagonally. Sizes are in art pixels (the world layer
-   is scaled), so one cloud spans roughly 6-9 tiles. */
+   is scaled), so one cloud spans roughly 6-9 tiles. The drift moves an
+   oversized layer with transform (one tile per loop, so it wraps seamlessly):
+   animating background-position instead repainted the whole sky every frame,
+   which stole frame time from the walking animation. */
 .cloud-shadows {
+  overflow: hidden;
+}
+
+.cloud-shadows::before {
+  content: '';
+  position: absolute;
+  left: -640px;
+  top: -440px;
+  right: 0;
+  bottom: 0;
   background-image:
     radial-gradient(ellipse 120px 56px at 22% 30%, rgba(16, 38, 60, 0.15), transparent 70%),
     radial-gradient(ellipse 80px 44px at 30% 36%, rgba(16, 38, 60, 0.1), transparent 70%),
@@ -99,20 +112,21 @@ canvas {
     radial-gradient(ellipse 70px 36px at 64% 68%, rgba(16, 38, 60, 0.09), transparent 70%);
   background-size: 640px 440px;
   background-repeat: repeat;
+  will-change: transform;
   animation: cloud-drift 120s linear infinite;
 }
 
 @keyframes cloud-drift {
   from {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position: 640px 220px;
+    transform: translate3d(640px, 440px, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud-shadows {
+  .cloud-shadows::before {
     animation: none;
   }
 }
@@ -360,9 +374,17 @@ canvas {
   to { transform: translateX(6%); }
 }
 
-/* morning sunbeams: diagonal warm shafts, screen-blended */
+/* morning sunbeams: diagonal warm shafts, screen-blended. The shafts sway by
+   transform (composited), not background-position (a repaint per frame). */
 .fx-beams {
   mix-blend-mode: screen;
+  overflow: hidden;
+}
+
+.fx-beams::before {
+  content: '';
+  position: absolute;
+  inset: 0 -80px 0 -80px;
   background: repeating-linear-gradient(
     115deg,
     transparent 0px,
@@ -377,8 +399,8 @@ canvas {
 }
 
 @keyframes fx-beams {
-  from { background-position: 0 0; }
-  to { background-position: 60px 0; }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(60px, 0, 0); }
 }
 
 /* lit window panes at night, with a mullion and transom, flickering gently */
@@ -404,9 +426,458 @@ canvas {
 
 @media (prefers-reduced-motion: reduce) {
   .fx-mist,
-  .fx-beams,
+  .fx-beams::before,
   .fx-window,
   .fx-lamp {
+    animation: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEMES — html[data-theme] is set by applyTheme(). CLASSIC uses the styles
+   above unchanged; CYBERPUNK and SUNSET COAST restyle the UI frames, the
+   accent colours, and add their own atmosphere layers.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ——— Title screen ——— */
+.title-logo-classic {
+  color: #fff;
+  text-shadow: 4px 4px 0 #14877a;
+}
+
+.title-logo-cyber {
+  color: #5ef6ff;
+  text-shadow:
+    3px 3px 0 #ff2a6d,
+    -1px -1px 0 #1b0b3a,
+    0 0 12px rgba(5, 217, 232, 0.65);
+  animation: neon-flicker 5s steps(1, end) infinite;
+}
+
+.title-logo-coast {
+  color: #ffe9a8;
+  background: linear-gradient(180deg, #fff1b8 0%, #ffc46b 35%, #ff7f8f 65%, #ff4fa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0 #3a1a6b) drop-shadow(0 0 10px rgba(255, 113, 206, 0.55));
+}
+
+.title-edition {
+  letter-spacing: 0.25em;
+}
+
+html[data-theme='cyber'] .title-edition {
+  color: #ff2a6d;
+  text-shadow: 0 0 6px rgba(255, 42, 109, 0.8);
+}
+
+html[data-theme='coast'] .title-edition {
+  color: #4ff0e6;
+  text-shadow: 0 0 6px rgba(79, 240, 230, 0.7);
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.55; }
+  43% { opacity: 1; }
+  77% { opacity: 1; }
+  78% { opacity: 0.7; }
+  79% { opacity: 1; }
+}
+
+.title-scrim {
+  background: radial-gradient(ellipse 46% 62% at 50% 50%, rgba(11, 15, 20, 0.9) 0%, rgba(11, 15, 20, 0.84) 60%, rgba(11, 15, 20, 0.66) 100%);
+}
+
+.title-scrim-cyber {
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 50%, rgba(8, 4, 24, 0.9) 0%, rgba(8, 4, 24, 0.8) 60%, rgba(8, 4, 24, 0.55) 100%),
+    linear-gradient(180deg, rgba(5, 217, 232, 0.12), rgba(255, 42, 109, 0.18));
+}
+
+.title-scrim-coast {
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 50%, rgba(38, 14, 60, 0.86) 0%, rgba(38, 14, 60, 0.74) 60%, rgba(38, 14, 60, 0.45) 100%),
+    linear-gradient(180deg, rgba(46, 26, 94, 0.6) 0%, rgba(178, 58, 135, 0.35) 55%, rgba(255, 138, 107, 0.35) 100%);
+}
+
+/* a striped retro sun setting behind the logo */
+.title-sun {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 4px;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe680 0%, #ffc46b 30%, #ff8f6b 55%, #ff4fa8 80%, #c0369a 100%);
+  -webkit-mask-image: linear-gradient(#000 0 48%, transparent 48%), repeating-linear-gradient(180deg, #000 0 10px, transparent 10px 15px);
+  mask-image: linear-gradient(#000 0 48%, transparent 48%), repeating-linear-gradient(180deg, #000 0 10px, transparent 10px 15px);
+  opacity: 0.5;
+  box-shadow: 0 0 60px rgba(255, 113, 206, 0.35);
+}
+
+.title-horizon {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 113, 206, 0.18) 60%, rgba(255, 180, 107, 0.25) 100%);
+}
+
+.theme-chip-on {
+  box-shadow:
+    inset 0 0 0 3px #fbbf24,
+    2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme='cyber'] .theme-chip-on {
+  box-shadow:
+    inset 0 0 0 3px #05d9e8,
+    0 0 10px rgba(5, 217, 232, 0.6);
+}
+
+html[data-theme='coast'] .theme-chip-on {
+  box-shadow:
+    inset 0 0 0 3px #ff71ce,
+    0 0 10px rgba(255, 113, 206, 0.6);
+}
+
+/* ——— UI frames & accents ——— */
+html[data-theme='cyber'] .rpg-frame {
+  border-color: #05d9e8;
+  box-shadow:
+    inset 0 0 0 3px #eaf9ff,
+    inset 0 0 0 6px #ff2a6d,
+    inset 0 0 0 9px #eaf9ff,
+    0 0 12px rgba(5, 217, 232, 0.45),
+    2px 2px 0 rgba(8, 4, 24, 0.6);
+  background: #eaf9ff;
+  color: #150f2e;
+  border-radius: 0;
+}
+
+html[data-theme='cyber'] .rpg-frame-dark {
+  border-color: #ff2a6d;
+  box-shadow:
+    inset 0 0 0 2px #05d9e855,
+    0 0 8px rgba(255, 42, 109, 0.35),
+    2px 2px 0 rgba(0, 0, 0, 0.5);
+  background: #0f0b24;
+  border-radius: 0;
+}
+
+html[data-theme='coast'] .rpg-frame {
+  border-color: #3a1a6b;
+  box-shadow:
+    inset 0 0 0 3px #fff6f9,
+    inset 0 0 0 6px #ff71ce,
+    inset 0 0 0 8px #24d6d6,
+    inset 0 0 0 10px #fff6f9,
+    2px 2px 0 rgba(58, 26, 107, 0.45);
+  background: #fff6f9;
+  color: #3a1a6b;
+  border-radius: 6px;
+}
+
+html[data-theme='coast'] .rpg-frame-dark {
+  border-color: #ff71ce;
+  box-shadow:
+    inset 0 0 0 3px #24d6d6aa,
+    2px 2px 0 rgba(30, 10, 50, 0.45);
+  background: #2c1650;
+  border-radius: 6px;
+}
+
+html[data-theme='cyber'] .text-amber-300 { color: #5ef6ff; }
+html[data-theme='cyber'] .text-amber-600 { color: #d1006b; }
+html[data-theme='cyber'] .text-teal-300 { color: #ff7ab0; }
+html[data-theme='cyber'] .bg-amber-400,
+html[data-theme='cyber'] .\!bg-amber-400 { background-color: #fcee0a !important; }
+html[data-theme='cyber'] .hover\:\!bg-amber-300:hover { background-color: #fff69a !important; }
+html[data-theme='cyber'] .bg-\[\#2b2340\] { background-color: #120d2b; }
+
+html[data-theme='coast'] .text-amber-300 { color: #ff9ee0; }
+html[data-theme='coast'] .text-amber-600 { color: #e0338f; }
+html[data-theme='coast'] .text-teal-300 { color: #4ff0e6; }
+html[data-theme='coast'] .bg-amber-400,
+html[data-theme='coast'] .\!bg-amber-400 { background-color: #ff9ee0 !important; }
+html[data-theme='coast'] .hover\:\!bg-amber-300:hover { background-color: #ffc2ea !important; }
+html[data-theme='coast'] .bg-\[\#2b2340\] { background-color: #3a1a6b; }
+
+html[data-theme='cyber'] :focus-visible { outline-color: #05d9e8; }
+html[data-theme='coast'] :focus-visible { outline-color: #ff71ce; }
+
+/* ——— World atmosphere ——— */
+/* CYBERPUNK: violet vignette, neon spill from the edges, faint scanlines */
+.theme-grade-cyber {
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(10, 4, 30, 0.45) 100%),
+    linear-gradient(180deg, rgba(5, 217, 232, 0.08) 0%, transparent 35%, transparent 70%, rgba(255, 42, 109, 0.1) 100%);
+}
+
+/* SUNSET COAST: warm wash from the top, a pink-violet vignette */
+.theme-grade-coast {
+  background:
+    radial-gradient(ellipse at 85% -10%, rgba(255, 196, 120, 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(80, 20, 90, 0.28) 100%),
+    linear-gradient(180deg, rgba(255, 150, 170, 0.08) 0%, transparent 40%);
+}
+
+.theme-grade-coast.is-indoor {
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(80, 20, 90, 0.2) 100%);
+}
+
+/* Rain: two layers of pixel streaks falling at a slant, moved by transform
+   (composited, no repaint). Each layer drops exactly one pattern tile per
+   loop, so the motion wraps seamlessly. */
+.fx-rain {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-rain::before,
+.fx-rain::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: -192px;
+  bottom: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.fx-rain::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='192' shape-rendering='crispEdges'%3E%3Cg fill='%23a8e6ff'%3E%3Crect x='6' y='10' width='2' height='22' opacity='.55'/%3E%3Crect x='44' y='70' width='2' height='18' opacity='.45'/%3E%3Crect x='82' y='24' width='2' height='26' opacity='.5'/%3E%3Crect x='104' y='118' width='2' height='20' opacity='.4'/%3E%3Crect x='26' y='136' width='2' height='24' opacity='.5'/%3E%3Crect x='64' y='160' width='2' height='16' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 192px;
+  animation: rain-near 0.55s linear infinite;
+}
+
+.fx-rain::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='192' shape-rendering='crispEdges'%3E%3Cg fill='%23c9a8ff'%3E%3Crect x='12' y='40' width='1' height='12' opacity='.35'/%3E%3Crect x='52' y='100' width='1' height='10' opacity='.3'/%3E%3Crect x='76' y='8' width='1' height='14' opacity='.35'/%3E%3Crect x='32' y='150' width='1' height='12' opacity='.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 90px 192px;
+  animation: rain-far 0.9s linear infinite;
+}
+
+@keyframes rain-near {
+  from { transform: skewX(-12deg) translate3d(0, 0, 0); }
+  to { transform: skewX(-12deg) translate3d(0, 192px, 0); }
+}
+
+@keyframes rain-far {
+  from { transform: skewX(-12deg) translate3d(0, 0, 0); }
+  to { transform: skewX(-12deg) translate3d(0, 192px, 0); }
+}
+
+/* antenna beacons (CYBERPUNK rooftops) */
+.fx-beacon {
+  background: #ff2a6d;
+  box-shadow: 0 0 3px 1px rgba(255, 42, 109, 0.9);
+  animation: fx-beacon 1.4s steps(1, end) infinite;
+}
+
+@keyframes fx-beacon {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.15; }
+}
+
+/* lit windows: neon panes for CYBERPUNK, pink-gold for SUNSET COAST */
+html[data-theme='cyber'] .fx-window {
+  background:
+    linear-gradient(#120d2b, #120d2b) 3px 0 / 2px 100% no-repeat,
+    linear-gradient(#120d2b, #120d2b) 0 3.6px / 100% 0.7px no-repeat,
+    linear-gradient(180deg, #d8fbff 0%, #4fe3ee 55%, #1b8fbf 100%);
+  box-shadow: 0 0 4px 1px rgba(5, 217, 232, 0.6);
+}
+
+html[data-theme='cyber'] .fx-window-alt {
+  background:
+    linear-gradient(#120d2b, #120d2b) 3px 0 / 2px 100% no-repeat,
+    linear-gradient(#120d2b, #120d2b) 0 3.6px / 100% 0.7px no-repeat,
+    linear-gradient(180deg, #ffd6e6 0%, #ff5fa2 55%, #c0174f 100%);
+  box-shadow: 0 0 4px 1px rgba(255, 42, 109, 0.6);
+}
+
+html[data-theme='coast'] .fx-window {
+  background:
+    linear-gradient(#3a1a6b, #3a1a6b) 3px 0 / 2px 100% no-repeat,
+    linear-gradient(#3a1a6b, #3a1a6b) 0 3.6px / 100% 0.7px no-repeat,
+    linear-gradient(180deg, #fff1d6 0%, #ffb88a 55%, #ff71ce 100%);
+  box-shadow: 0 0 4px 1px rgba(255, 140, 190, 0.6);
+}
+
+/* CYBERPUNK fireflies become drifting neon motes */
+html[data-theme='cyber'] .fx-firefly {
+  background: #5ef6ff;
+  box-shadow: 0 0 3px 1px rgba(5, 217, 232, 0.8);
+}
+
+html[data-theme='cyber'] .fx-firefly:nth-child(3n) {
+  background: #ff5fa2;
+  box-shadow: 0 0 3px 1px rgba(255, 42, 109, 0.8);
+}
+
+/* CYBERPUNK smog instead of white morning mist */
+html[data-theme='cyber'] .fx-mist {
+  background: linear-gradient(180deg, transparent, rgba(170, 120, 255, 0.55) 50%, transparent);
+}
+
+/* clouds: none in the night city; warm and faint on the coast */
+html[data-theme='cyber'] .cloud-shadows {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-logo-cyber,
+  .fx-beacon,
+  .fx-rain::before,
+  .fx-rain::after {
+    animation: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   GAME MODES — SUNSET COAST driving, CYBERPUNK stealth & hacking
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* headlights: a soft cone ahead of the car, screen-blended at night (the
+   wrapper is moved and rotated with the car every frame) */
+.car-beam {
+  position: absolute;
+  left: -15px;
+  top: -52px;
+  width: 30px;
+  height: 46px;
+  background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(255, 240, 200, 0.6) 0%, rgba(255, 220, 180, 0.2) 55%, transparent 75%);
+  mix-blend-mode: screen;
+}
+
+/* the next stop / checkpoint: a pulsing ring on the ground */
+.fx-target {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ff71ce;
+  box-shadow: 0 0 6px rgba(255, 113, 206, 0.8), inset 0 0 6px rgba(36, 224, 224, 0.6);
+  animation: fx-target 1s ease-in-out infinite;
+}
+
+@keyframes fx-target {
+  0%, 100% { transform: scale(0.85); opacity: 0.75; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* pointer next to the car toward the target */
+.fx-arrow {
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #ff71ce;
+  filter: drop-shadow(0 0 2px rgba(255, 113, 206, 0.9));
+}
+
+.race-count {
+  color: #fff1b8;
+  text-shadow: 4px 4px 0 #3a1a6b, 0 0 14px rgba(255, 113, 206, 0.8);
+}
+
+/* drones: vision cones, a ground shadow and a gentle hover */
+.drone-cone {
+  fill: rgba(5, 217, 232, 0.13);
+  stroke: rgba(94, 246, 255, 0.55);
+  stroke-width: 0.6;
+  mix-blend-mode: screen;
+}
+
+.drone-cone.is-alert {
+  fill: rgba(255, 42, 109, 0.24);
+  stroke: rgba(255, 95, 162, 0.8);
+}
+
+.drone-shadow {
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 8px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(4, 2, 16, 0.55);
+}
+
+.drone-bob {
+  animation: drone-bob 1.4s ease-in-out infinite;
+}
+
+@keyframes drone-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.cyber-alert {
+  animation: cyber-alert 0.5s steps(1, end) infinite;
+}
+
+@keyframes cyber-alert {
+  0%, 49% { border-color: #ff2a6d; }
+  50%, 100% { border-color: #fcee0a; }
+}
+
+/* hack terminal */
+.hack-term {
+  font-size: 10px;
+  color: #d8fbff;
+}
+
+.hack-done {
+  color: #5ef6ff;
+  text-shadow: 0 0 6px rgba(5, 217, 232, 0.7);
+}
+
+.hack-cursor {
+  color: #0f0b24;
+  background: #5ef6ff;
+  animation: hack-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes hack-blink {
+  0%, 49% { background: #5ef6ff; color: #0f0b24; }
+  50%, 100% { background: transparent; color: #8f88c9; }
+}
+
+.hack-fail {
+  color: #ff5fa2;
+  text-shadow: 0 0 6px rgba(255, 42, 109, 0.7);
+}
+
+.hack-trace {
+  background: linear-gradient(90deg, #b026ff, #ff2a6d);
+  box-shadow: 0 0 6px rgba(255, 42, 109, 0.7);
+}
+
+.hack-shake {
+  animation: hack-shake 0.18s linear 1;
+}
+
+@keyframes hack-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-target,
+  .drone-bob,
+  .cyber-alert,
+  .hack-cursor,
+  .hack-shake {
     animation: none;
   }
 }
