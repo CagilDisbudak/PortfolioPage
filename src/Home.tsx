@@ -28,37 +28,35 @@ export default function Home() {
   return (
     <Shell home>
       <div className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1>Çağıl Dişbudak</h1>
-            <p className="role">Software engineer</p>
-            <p className="lead">
-              I build backends in Python, Java and Go, the React and Vue.js interfaces on top of them, and AI agents
-              that ask a person before they act.
-            </p>
-            <p className="links">
-              <CvLink />
-              <a href={`mailto:${email}`}>Email me</a>
-              <a href={linkedin}>LinkedIn</a>
-              <a href={github}>GitHub</a>
-            </p>
+        <div className="wrap">
+          <h1>Çağıl Dişbudak</h1>
+          <div className="hero-grid">
+            <div>
+              <p className="role">Software engineer</p>
+              <p className="lead">
+                I build backends in Python, Java and Go, the React and Vue.js interfaces on top of them, and AI agents
+                that ask a person before they act.
+              </p>
+              <p className="links">
+                <CvLink />
+                <a href={`mailto:${email}`}>Email me</a>
+                <a href={linkedin}>LinkedIn</a>
+                <a href={github}>GitHub</a>
+              </p>
+            </div>
+            <dl className="glance">
+              <div><dt>Now</dt><dd>Electrinn, EV charging</dd></div>
+              <div><dt>Experience</dt><dd>4+ years in production</dd></div>
+              <div><dt>Based in</dt><dd>Ankara, Türkiye</dd></div>
+              <div><dt>Languages</dt><dd>Turkish, English (C1)</dd></div>
+            </dl>
           </div>
-          <div className="screens">
-            <Picture shot={nexus.cover} eager sizes="(max-width: 900px) 92vw, 760px" />
-            <Picture shot={finflow.cover} eager sizes="(max-width: 900px) 60vw, 460px" />
-          </div>
+          <Timeline />
         </div>
-        <dl className="wrap glance">
-          <div><dt>Experience</dt><dd>4+ years in production</dd></div>
-          <div><dt>Now</dt><dd>Electrinn, EV charging</dd></div>
-          <div><dt>Before</dt><dd>Üstünova, Huawei</dd></div>
-          <div><dt>Based in</dt><dd>Ankara, Türkiye</dd></div>
-        </dl>
       </div>
 
       <section id="experience" className="section wrap" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
-        <Timeline />
         {jobs.map((j) => (
           <article key={j.id} id={j.id} className="job">
             <div className="job-side">
