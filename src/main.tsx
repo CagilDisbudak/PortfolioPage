@@ -1,11 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
-import './index.css';
+import '@fontsource-variable/archivo/wdth.css';
+import './site.css';
+import Site from './Site';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <Site />
   </React.StrictMode>
 );
-

@@ -212,7 +212,7 @@ const portfolioData = {
       subtitle: 'Pixel-Art RPG Portfolio (you are standing in it)',
       tech: ['React', 'TypeScript', 'Canvas 2D', 'Web Audio'],
       github: 'https://github.com/CagilDisbudak/PortfolioPage',
-      live: 'https://cagildisbudak.github.io/PortfolioPage/',
+      live: 'https://cagildisbudak.github.io/PortfolioPage/game/',
       blurb: 'A playable top-down RPG town as a portfolio: walk into buildings, talk to NPCs, battle and catch software bugs, and read the CV along the way.',
       achievements: [
         'Every sprite, tile and creature is drawn on canvas from hand-authored string matrices, with no image files.',
@@ -7591,7 +7591,7 @@ function Game() {
              through the overlay's entrance fade) ——— */}
       <AnimatePresence>
         {phase === 'title' && !classicView && (
-          <TitleScreen hasSave={hasSave} onStart={startGame} onClassicView={() => setClassicView(true)} muted={muted} onToggleMute={toggleMute} />
+          <TitleScreen hasSave={hasSave} onStart={startGame} onClassicView={() => window.location.assign(import.meta.env.BASE_URL)} muted={muted} onToggleMute={toggleMute} />
         )}
       </AnimatePresence>
 
