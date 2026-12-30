@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/mona-sans/wdth.css';
 import './site.css';
 import { Page } from './pages';
 

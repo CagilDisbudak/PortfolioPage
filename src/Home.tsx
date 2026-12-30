@@ -1,111 +1,142 @@
-import RetryDemo from './RetryDemo';
-import { base, cv, Picture, Shell } from './Shell';
-import { cases } from './cases';
+import Timeline from './Timeline';
+import { base, CvLink, Picture, Shell } from './Shell';
+import { cases, type Case } from './cases';
 import { email, github, internships, jobs, linkedin, moreProjects, skills } from './content';
+
+const [finflow, agentops, nexus] = cases;
+
+function Project({ item, wide }: { item: Case; wide?: boolean }) {
+  return (
+    <article className={wide ? 'project is-wide' : 'project'}>
+      <div className="project-text">
+        <h3>{item.name}</h3>
+        <p className="what">{item.what}</p>
+        <ul className="points">{item.highlights.map((x) => <li key={x}>{x}</li>)}</ul>
+        <p className="links">
+          <a className="button" href={`${base}projects/${item.slug}/`}>How it works<span className="sr"> ({item.name})</span></a>
+          <a href={item.code}>Code<span className="sr"> for {item.name}</span></a>
+        </p>
+      </div>
+      <div className="project-shot">
+        <Picture shot={item.cover} sizes={wide ? '(max-width: 900px) 92vw, 760px' : '(max-width: 900px) 92vw, 560px'} />
+      </div>
+    </article>
+  );
+}
 
 export default function Home() {
   return (
     <Shell home>
-      <div className="hero wrap">
-        <h1>Backends that stay correct when things go wrong</h1>
-        <div className="hero-text">
-          <p className="lead">
-            I’m Çağıl Dişbudak, a software engineer in Ankara. I build backends in Python, Java and Go, the React and
-            Vue.js screens on top of them, and AI agents that ask a person before they change anything. I have 4+ years
-            in production and now work on an EV charging platform.
-          </p>
-          <div className="actions">
-            <a className="button" href={cv} target="_blank" rel="noopener">Open my CV (PDF)</a>
-            <a href={`mailto:${email}`}>Email me</a>
-            <a href={github}>GitHub</a>
-            <a href={linkedin}>LinkedIn</a>
+      <div className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <h1>Çağıl Dişbudak</h1>
+            <p className="role">Software engineer</p>
+            <p className="lead">
+              I build backends in Python, Java and Go, the React and Vue.js interfaces on top of them, and AI agents
+              that ask a person before they act.
+            </p>
+            <p className="links">
+              <CvLink />
+              <a href={`mailto:${email}`}>Email me</a>
+              <a href={linkedin}>LinkedIn</a>
+              <a href={github}>GitHub</a>
+            </p>
+          </div>
+          <div className="screens">
+            <Picture shot={nexus.cover} eager sizes="(max-width: 900px) 92vw, 760px" />
+            <Picture shot={finflow.cover} eager sizes="(max-width: 900px) 60vw, 460px" />
           </div>
         </div>
+        <dl className="wrap glance">
+          <div><dt>Experience</dt><dd>4+ years in production</dd></div>
+          <div><dt>Now</dt><dd>Electrinn, EV charging</dd></div>
+          <div><dt>Before</dt><dd>Üstünova, Huawei</dd></div>
+          <div><dt>Based in</dt><dd>Ankara, Türkiye</dd></div>
+        </dl>
       </div>
 
-      <RetryDemo />
-
-      <section id="work" className="section" aria-labelledby="work-title">
-        <h2 id="work-title" className="wrap">Work</h2>
-        <div className="bands">
-          {jobs.map((j) => (
-            <article key={j.company} className="band">
-              <div className="wrap job">
-                <p className="period">{j.period}</p>
-                <div>
-                  <h3>{j.company}</h3>
-                  <p className="job-role">{j.role}</p>
-                  <p>{j.summary}</p>
-                  <p className="tech">{j.tech}</p>
-                </div>
-                <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            </article>
-          ))}
-          {internships.map((j) => (
-            <article key={j.company} className="band is-short">
-              <div className="wrap job">
-                <p className="period">{j.period}</p>
-                <h3>{j.company}</h3>
+      <section id="experience" className="section wrap" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <Timeline />
+        {jobs.map((j) => (
+          <article key={j.id} id={j.id} className="job">
+            <div className="job-side">
+              <h3>{j.company}</h3>
+              <p>{j.role}</p>
+              <p className="soft">{j.period}</p>
+            </div>
+            <div>
+              <p className="job-summary">{j.summary}</p>
+              <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              <ul className="tags" aria-label={`Technologies at ${j.short}`}>{j.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+        <div className="early">
+          <div id="internships">
+            <h3>Internships</h3>
+            {internships.map((j) => (
+              <div key={j.company} className="entry">
+                <p><strong>{j.company}</strong></p>
+                <p>{j.role}</p>
+                <p className="soft">{j.period}</p>
                 <p>{j.text}</p>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
+          <div id="education">
+            <h3>Education and languages</h3>
+            <div className="entry">
+              <p><strong>Çankaya University</strong></p>
+              <p>B.Sc. in Computer Engineering</p>
+              <p className="soft">2017 to 2022</p>
+            </div>
+            <div className="entry">
+              <p><strong>Languages</strong></p>
+              <p>Turkish (native), English (C1), German (A1)</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="projects" className="section wrap" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        {cases.map((c) => (
-          <article key={c.slug} className="project">
-            <div>
-              <h3>{c.name}</h3>
-              <p className="what">{c.what}</p>
-              <ul className="points">{c.highlights.map((x) => <li key={x}>{x}</li>)}</ul>
-              <p className="tech">{c.tech}</p>
-              <p className="links">
-                <a className="button" href={`${base}projects/${c.slug}/`}>How it works<span className="sr"> ({c.name})</span></a>
-                <a href={c.code}>Code<span className="sr"> for {c.name}</span></a>
-              </p>
-            </div>
-            <Picture shot={c.cover} sizes="(max-width: 900px) 92vw, 720px" />
-          </article>
-        ))}
-      </section>
-
-      <section aria-labelledby="more-title">
-        <h2 id="more-title" className="wrap is-minor">More projects</h2>
-        <ul className="bands">
-          {moreProjects.map((p) => (
-            <li key={p.name} className="band is-short">
-              <div className="wrap more">
-                <h3>{p.name}</h3>
+      <section id="projects" className="section is-mist" aria-labelledby="projects-title">
+        <div className="wrap">
+          <h2 id="projects-title">Projects</h2>
+          <div className="projects">
+            <Project item={finflow} wide />
+            <Project item={agentops} />
+            <Project item={nexus} />
+          </div>
+          <h3 className="more-title">Smaller projects</h3>
+          <ul className="more">
+            {moreProjects.map((p) => (
+              <li key={p.name}>
+                <strong>{p.name}</strong>
                 <div>
                   <p>{p.text}</p>
-                  <p className="tech">{p.tech}</p>
+                  <p className="soft">{p.tech}</p>
                 </div>
                 <p className="links">
                   {p.live && <a href={p.live}>{p.liveLabel}</a>}
                   <a href={p.code}>Code<span className="sr"> for {p.name}</span></a>
                 </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section id="skills" className="section wrap split" aria-label="Skills, education and languages">
-        <h2>Skills</h2>
-        <dl className="facts">
-          {skills.map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+      <section id="skills" className="section wrap" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div className="skills">
+          {skills.map((s) => (
+            <div key={s.name}>
+              <h3>{s.name}</h3>
+              <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
+            </div>
           ))}
-        </dl>
-        <h2>Education and languages</h2>
-        <dl className="facts">
-          <div><dt>Degree</dt><dd>B.Sc. in Computer Engineering, Çankaya University, 2017 to 2022</dd></div>
-          <div><dt>Languages</dt><dd>Turkish (native), English (C1), German (A1)</dd></div>
-        </dl>
+        </div>
       </section>
     </Shell>
   );

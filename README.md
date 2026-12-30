@@ -4,7 +4,7 @@ The source of [cagildisbudak.github.io/PortfolioPage](https://cagildisbudak.gith
 
 | Page | What it is |
 |---|---|
-| `/` | Work, projects and skills, with a small demo of idempotent event processing |
+| `/` | The CV: a career timeline drawn to scale, work, projects and skills |
 | `/projects/finflow/`, `/projects/agentops/`, `/projects/nexus/` | How each main project works, the decisions behind it, results and limits |
 | `/game/` | Portfolio Town, a playable pixel-art version of the portfolio |
 

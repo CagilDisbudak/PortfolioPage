@@ -29,7 +29,7 @@ export const cases: Case[] = [
     highlights: [
       'Every payment is posted to a double-entry ledger that the database itself refuses to edit or unbalance.',
       'If a step fails halfway, the steps before it are undone.',
-      'About 2,320 tests against real PostgreSQL and Kafka, and 16 ms p95 at 100 concurrent users.',
+      'About 2,320 tests against real PostgreSQL and Kafka, and 16 ms p95 at 100 concurrent users.',
     ],
     tech: 'Python, FastAPI, Django, Kafka, PostgreSQL, Kubernetes',
     code: `${github}/finflow-engine`,
@@ -69,7 +69,7 @@ export const cases: Case[] = [
     ],
     tech: 'LangGraph, LangChain, MCP, FastAPI, Kafka, PostgreSQL, Qdrant',
     code: `${github}/agentops-ai`,
-    cover: { name: 'agentops-decision', widths: [800, 1600], alt: 'AgentOps incident page where the AI proposes restarting a service and waits for Approve or Reject' },
+    cover: { name: 'agentops-home', widths: [800, 1600], alt: 'AgentOps overview: payment-service cannot connect to its database, with a live service map and a proposed restart' },
     problem:
       'When something breaks in production, people lose minutes searching logs and charts across many services. Letting an AI handle all of it would be faster, and much riskier.',
     howIntro: 'The work is split by who can be trusted with it. The AI investigates, a person decides, and plain code makes the change.',
@@ -82,6 +82,7 @@ export const cases: Case[] = [
       { who: 'Code', what: 'Waits for a fresh, healthy reading before it closes the incident.' },
     ],
     shots: [
+      { name: 'agentops-decision', widths: [800, 1600], alt: 'AgentOps incident page where the AI proposes restarting a service and waits for Approve or Reject', caption: 'The agent proposes one fix and says why. Nothing runs until a person approves it.' },
       { name: 'agentops-resolved', widths: [800, 1600], alt: 'Resolved incident: database connection failures in payment-service, 42 seconds from detection to verified recovery', caption: 'A recorded demo run: 42 seconds from detection to verified recovery, about 20 of them waiting for the person.' },
     ],
     decisions: [

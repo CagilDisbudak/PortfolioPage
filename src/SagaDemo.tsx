@@ -20,8 +20,8 @@ export default function SagaDemo() {
   const undone = broken === null ? [] : undo[broken];
 
   return (
-    <div className="sheet saga">
-      <ol className="rows">
+    <div className="saga">
+      <ol>
         {steps.map((s, i) => {
           const state = broken === null || i < broken ? 'done' : i === broken ? 'failed' : 'skipped';
           return (

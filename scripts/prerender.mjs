@@ -3,8 +3,8 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { render } from '../node_modules/.prerender/prerender.js';
 
-const font = readdirSync('dist/assets').find((f) => /^archivo-latin-wdth-normal-.*\.woff2$/.test(f));
-if (!font) throw new Error('Archivo font not found in dist/assets');
+const font = readdirSync('dist/assets').find((f) => /^mona-sans-latin-wdth-normal-.*\.woff2$/.test(f));
+if (!font) throw new Error('Mona Sans font not found in dist/assets');
 const preload = `<link rel="preload" href="/PortfolioPage/assets/${font}" as="font" type="font/woff2" crossorigin />`;
 
 const pages = { 'dist/index.html': '', ...Object.fromEntries(['finflow', 'agentops', 'nexus'].map((s) => [`dist/projects/${s}/index.html`, s])) };

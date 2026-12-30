@@ -3,7 +3,11 @@ import { email, github, linkedin } from './content';
 import type { Shot } from './cases';
 
 export const base = import.meta.env.BASE_URL;
-export const cv = `${base}Cagil-Disbudak-Resume.pdf`;
+const cv = `${base}Cagil-Disbudak-Resume.pdf`;
+
+export const CvLink = ({ className = 'button' }: { className?: string }) => (
+  <a className={className} href={cv} download>Download CV</a>
+);
 
 export function Picture({ shot, eager, sizes }: { shot: Shot; eager?: boolean; sizes: string }) {
   const [small, large] = shot.widths;
@@ -30,16 +34,14 @@ export function Shell({ home, children }: { home?: boolean; children: ReactNode 
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <div className="wrap">
-          <a className="me" href={home ? '#main' : base}>
-            <strong>Çağıl Dişbudak</strong>
-            <span>Software engineer</span>
-          </a>
+          <a className="me" href={home ? '#main' : base}>Çağıl Dişbudak</a>
           <nav aria-label="Main">
-            <a href={at('work')}>Work</a>
+            <a href={at('experience')}>Experience</a>
             <a href={at('projects')}>Projects</a>
-            <a href={at('skills')} className="wide-only">Skills</a>
+            <a href={at('skills')}>Skills</a>
             <a href="#contact">Contact</a>
           </nav>
+          <CvLink className="button is-small" />
         </div>
       </header>
 
@@ -47,13 +49,15 @@ export function Shell({ home, children }: { home?: boolean; children: ReactNode 
 
       <footer id="contact" className="contact">
         <div className="wrap">
-          <h2>Contact</h2>
-          <a className="big-mail" href={`mailto:${email}`}>{email}</a>
-          <p className="actions">
-            <a href={cv} target="_blank" rel="noopener">Open my CV (PDF)</a>
-            <a href={github}>GitHub</a>
-            <a href={linkedin}>LinkedIn</a>
-          </p>
+          <div>
+            <h2>Contact</h2>
+            <a className="mail" href={`mailto:${email}`}>{email}</a>
+          </div>
+          <ul>
+            <li><a href={linkedin}>LinkedIn</a></li>
+            <li><a href={github}>GitHub</a></li>
+            <li><CvLink className="" /></li>
+          </ul>
         </div>
       </footer>
     </>

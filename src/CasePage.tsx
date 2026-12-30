@@ -7,81 +7,85 @@ export default function CasePage({ item }: { item: Case }) {
   return (
     <Shell>
       <article>
-        <header className="case-head wrap">
-          <p><a href={`${base}#projects`}>All projects</a></p>
-          <h1>{item.name}</h1>
-          <div className="hero-text">
+        <header className="case-head">
+          <div className="wrap">
+            <p><a href={`${base}#projects`}>All projects</a></p>
+            <h1>{item.name}</h1>
             <p className="lead">{item.what}</p>
-            <div>
-              <p>Personal project, 2026</p>
-              <p className="tech">{item.tech}</p>
-              <p className="links"><a className="button" href={item.code}>See the code on GitHub</a></p>
-            </div>
+            <p className="links"><a className="button" href={item.code}>See the code on GitHub</a></p>
           </div>
-          <Picture shot={item.cover} eager sizes="(max-width: 1280px) 92vw, 1150px" />
         </header>
+        <div className="wrap case-cover">
+          <Picture shot={item.cover} eager sizes="(max-width: 1100px) 92vw, 1040px" />
+        </div>
 
-        <section className="section wrap split">
-          <h2>The problem</h2>
-          <p className="lead">{item.problem}</p>
-        </section>
+        <div className="wrap case-body">
+          <section className="split">
+            <h2>The problem</h2>
+            <div>
+              <p className="lead">{item.problem}</p>
+              <ul className="tags" aria-label="Technologies">{item.tech.split(', ').map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </section>
 
-        <section className="proof">
-          <div className="wrap proof-grid">
+          <section className="split">
             <div>
               <h2>How it works</h2>
-              <p>{item.howIntro}</p>
+              <p className="soft">{item.howIntro}</p>
             </div>
             {item.steps ? (
-              <ol className="sheet rows">
+              <ol className="steps">
                 {item.steps.map((s) => (
                   <li key={s.what} className={s.person ? 'is-person' : undefined}>
                     <strong>{s.who}</strong>
-                    <span>{s.what}</span>
+                    <p>{s.what}</p>
                   </li>
                 ))}
               </ol>
             ) : (
               <SagaDemo />
             )}
-          </div>
-        </section>
+          </section>
 
-        <section className="section wrap split">
-          <h2>Decisions</h2>
-          <div className="decisions">
-            {item.decisions.map((d) => (
-              <div key={d.title}>
-                <h3>{d.title}</h3>
-                <p>{d.text}</p>
-              </div>
+          <section>
+            <h2>Decisions</h2>
+            <div className="decisions">
+              {item.decisions.map((d) => (
+                <div key={d.title}>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="gallery">
+            {item.shots.map((s) => (
+              <figure key={s.name}>
+                <Picture shot={s} sizes="(max-width: 900px) 92vw, 570px" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
             ))}
           </div>
-        </section>
 
-        <div className={item.shots.length > 1 ? 'wrap gallery' : 'wrap gallery is-single'}>
-          {item.shots.map((s) => (
-            <figure key={s.name}>
-              <Picture shot={s} sizes={item.shots.length > 1 ? '(max-width: 900px) 92vw, 560px' : '(max-width: 1280px) 92vw, 1150px'} />
-              <figcaption>{s.caption}</figcaption>
-            </figure>
-          ))}
+          <section className="split">
+            <h2>Results</h2>
+            <dl className="results">
+              {item.results.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="split">
+            <h2>Limits</h2>
+            <ul className="points">{item.limits.map((l) => <li key={l}>{l}</li>)}</ul>
+          </section>
         </div>
-
-        <section className="section wrap split">
-          <h2>Results</h2>
-          <dl className="results">
-            {item.results.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-          <h2>Limits</h2>
-          <ul className="points">{item.limits.map((l) => <li key={l}>{l}</li>)}</ul>
-        </section>
 
         <aside className="next" aria-label="Next project">
           <a className="wrap" href={`${base}projects/${next.slug}/`}>
-            <span>Next project</span>
+            <span className="soft">Next project</span>
             <strong>{next.name}</strong>
             <span>{next.what}</span>
           </a>
