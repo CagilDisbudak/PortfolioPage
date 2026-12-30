@@ -1,4 +1,4 @@
-// The three main projects. Every fact here comes from the project's own README.
+// The main projects. Every fact here comes from the project's own README.
 import { github } from './content';
 
 export type Shot = { name: string; widths: [number, number]; ratio?: number; alt: string; caption?: string };
@@ -11,6 +11,7 @@ export type Case = {
   highlights: string[];
   tech: string;
   code: string;
+  live?: string;
   cover: Shot;
   problem: string;
   howIntro: string;
@@ -141,6 +142,51 @@ export const cases: Case[] = [
       'Load testing has not been done, so there are no performance numbers.',
       'The full multi-agent development run and the retrieval strategies that need a model have not yet run end to end with a real model.',
       'Cloud model providers are configured but not verified against live accounts.',
+    ],
+  },
+  {
+    slug: 'ai-news',
+    name: 'AI News Portal',
+    what: 'A Turkish news site that translates foreign press and makes its own football and exchange rate forecasts.',
+    highlights: [
+      'News from 19 sources, with German and English articles translated into Turkish automatically.',
+      'A football model tested on 2,582 real matches. It called 51.3% of them right, against 43.8% for the baseline.',
+      'Runs entirely in the browser, with no server and no API keys.',
+    ],
+    tech: 'React, Vite, Tailwind CSS, Recharts, Vitest, GitHub Actions',
+    code: `${github}/ai-news`,
+    live: 'https://cagildisbudak.github.io/ai-news/',
+    cover: { name: 'ainews-finance', widths: [800, 1600], alt: 'AI News finance page with live rates for the dollar, euro, pound, gold, silver, Bitcoin and Ethereum' },
+    problem:
+      'News, football scores and exchange rates live on different sites, and foreign reporting is often not available in Turkish. This site puts them in one place, without a server or a paid data feed.',
+    howIntro: 'Everything happens in the visitor’s browser, using public data sources.',
+    steps: [
+      { who: 'Fetch', what: 'Loads news from 19 sources. When one route to a source fails, it tries another.' },
+      { who: 'Translate', what: 'Turns German and English articles into Turkish, keeps their layout, and never translates the same text twice.' },
+      { who: 'Read', what: 'Pulls the full article out of the page and removes menus and ads.' },
+      { who: 'Analyse', what: 'Sums up long articles in three points and labels their tone, so a reader can hide negative news.' },
+      { who: 'Forecast', what: 'Plays the rest of the football season 4,000 times, and projects exchange rates with a range around them.' },
+    ],
+    shots: [
+      { name: 'ainews-chart', widths: [800, 1600], alt: 'Dollar to lira chart with a dashed forecast and a shaded range, next to a currency converter', caption: 'The dashed line is the forecast. The shaded area is where the rate should land 80% of the time.' },
+      { name: 'ainews-season', widths: [800, 1280], alt: 'Season forecast for the Turkish league with each team’s expected points and chances', caption: 'The season forecast, with each team’s chance of the title, a European place or relegation.' },
+    ],
+    decisions: [
+      { title: 'No server to run', text: 'It is a static site on GitHub Pages. When a source is blocked, the same data comes through a public proxy instead.' },
+      { title: 'Forecasts are tested on the past', text: 'For every week of two seasons in six leagues, the model learned from earlier matches only and then predicted the next round.' },
+      { title: 'Uncertainty is part of the answer', text: 'Each simulated season draws the team strengths again within their margin of error, so the odds do not look more certain than they are.' },
+      { title: 'The publisher stays visible', text: 'A full article always carries its source and a link to the original page. A translated one switches back to the original in one click.' },
+    ],
+    results: [
+      ['Match results called right, out of 2,582', '51.3%, baseline 43.8%'],
+      ['Teams given a 60 to 70% chance', 'Won 67% of the time'],
+      ['80% range for exchange rates, over 3 years', 'Held 80 to 83% of the time'],
+      ['Unit tests', 'More than 100'],
+    ],
+    limits: [
+      'It depends on free data sources. When they limit requests, the football pages load slowly.',
+      'The assistant answers from live data with rules. It is not a language model.',
+      'The forecasts are statistics, not betting or investment advice.',
     ],
   },
 ];

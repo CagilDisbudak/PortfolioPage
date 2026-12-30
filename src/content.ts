@@ -68,7 +68,6 @@ export const internships = [
 ];
 
 export const moreProjects = [
-  { name: 'AI News Portal', text: 'News from 19 sources with automatic translation and currency forecasts.', tech: 'React, Vite, Tailwind CSS', live: 'https://cagildisbudak.github.io/ai-news/', liveLabel: 'Read the news', code: `${github}/ai-news` },
   { name: 'DragMate', text: 'Chess and backgammon, against other people or the computer.', tech: 'React, TypeScript, dnd-kit', live: 'https://cagildisbudak.github.io/DragMate/', liveLabel: 'Play DragMate', code: `${github}/DragMate` },
   { name: 'Portfolio Town', text: 'My previous portfolio: a pixel-art role-playing game with every sprite drawn in code.', tech: 'React, TypeScript, Canvas, Web Audio', live: `${import.meta.env.BASE_URL}game/`, liveLabel: 'Play the game', code: `${github}/PortfolioPage` },
   { name: 'BookSwap', text: 'Swap or donate books, with requests, approvals and chat.', tech: 'Django, React, Docker', code: `${github}/BookSwap` },

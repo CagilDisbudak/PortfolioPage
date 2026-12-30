@@ -3,7 +3,7 @@ import { base, CvLink, Picture, Shell } from './Shell';
 import { cases, type Case } from './cases';
 import { email, github, internships, jobs, linkedin, moreProjects, skills } from './content';
 
-const [finflow, agentops, nexus] = cases;
+const [finflow, agentops, nexus, news] = cases;
 
 function Project({ item, wide }: { item: Case; wide?: boolean }) {
   return (
@@ -14,6 +14,7 @@ function Project({ item, wide }: { item: Case; wide?: boolean }) {
         <ul className="points">{item.highlights.map((x) => <li key={x}>{x}</li>)}</ul>
         <p className="links">
           <a className="button" href={`${base}projects/${item.slug}/`}>How it works<span className="sr"> ({item.name})</span></a>
+          {item.live && <a href={item.live}>Open the site<span className="sr"> ({item.name})</span></a>}
           <a href={item.code}>Code<span className="sr"> for {item.name}</span></a>
         </p>
       </div>
@@ -105,6 +106,7 @@ export default function Home() {
             <Project item={finflow} wide />
             <Project item={agentops} />
             <Project item={nexus} />
+            <Project item={news} wide />
           </div>
           <h3 className="more-title">Smaller projects</h3>
           <ul className="more">

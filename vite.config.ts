@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     // The portfolio, one page per main project, and the playable Portfolio Town at /game/
     rollupOptions: {
-      input: ['index.html', 'projects/finflow/index.html', 'projects/agentops/index.html', 'projects/nexus/index.html', 'game/index.html'],
+      input: ['index.html', 'projects/finflow/index.html', 'projects/agentops/index.html', 'projects/nexus/index.html', 'projects/ai-news/index.html', 'game/index.html'],
     },
   },
 });

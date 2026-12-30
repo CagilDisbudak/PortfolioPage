@@ -12,7 +12,10 @@ export default function CasePage({ item }: { item: Case }) {
             <p><a href={`${base}#projects`}>All projects</a></p>
             <h1>{item.name}</h1>
             <p className="lead">{item.what}</p>
-            <p className="links"><a className="button" href={item.code}>See the code on GitHub</a></p>
+            <p className="links">
+              {item.live && <a className="button" href={item.live}>Open the site</a>}
+              <a className={item.live ? undefined : 'button'} href={item.code}>See the code on GitHub</a>
+            </p>
           </div>
         </header>
         <div className="wrap case-cover">
