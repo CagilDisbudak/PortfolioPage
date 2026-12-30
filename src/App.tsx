@@ -10,10 +10,10 @@ import { motion, AnimatePresence, useMotionValue, useMotionTemplate, animate as 
 const portfolioData = {
   name: 'Çağıl Dişbudak',
   role: 'Software Engineer · Backend, Full Stack & AI',
-  tagline: 'Python backends, React frontends and agentic AI systems, from API design to Kubernetes. 4+ years in production.',
+  tagline: 'Python, Java and Go backends, React and Vue.js frontends and agentic AI systems, from API design to Kubernetes. 4+ years in production.',
 
   about: [
-    'Software engineer with 4+ years of production experience delivering Python backends and React frontends end to end, from API design to deployment on Docker and Kubernetes.',
+    'Software engineer with 4+ years of production experience. I deliver features end to end, with backends in Python, Java (Spring Boot) and Go and frontends in React and Vue.js, from API design to deployment on Docker and Kubernetes.',
     'I focus on correctness and reliability: idempotent event processing, retries and rate limiting, JWT authentication with role-based access control, and owning the services I ship in production.',
     'I build event-driven payment systems with Kafka, double-entry ledgers and sagas, and agentic AI platforms with LangGraph, RAG and MCP that keep humans in the loop. I use Claude Code daily, with human review on everything it writes.',
   ],
@@ -47,21 +47,21 @@ const portfolioData = {
       { name: 'REACT', abbr: 'RX', lv: 68, type: 'FRONTEND', color: '#2dd4bf' },
     ],
     groups: {
-      backend: { level: 'Expert', items: ['Python (Django · DRF · FastAPI · Flask)', 'REST APIs & webhooks', 'Idempotency, sagas & transactional outbox', 'JWT/OIDC auth & RBAC'] },
+      backend: { level: 'Expert', items: ['Python (Django · DRF · FastAPI · Flask)', 'Java (Spring Boot · JPA/Hibernate)', 'Go (Golang)', 'REST APIs & webhooks', 'Idempotency, sagas & transactional outbox', 'JWT/OIDC auth & RBAC'] },
       ai: { level: 'Advanced', items: ['LangGraph & LangChain agents', 'RAG (hybrid, reranking, corrective, GraphRAG)', 'MCP tools with human approval', 'LiteLLM, AWS Bedrock & Langfuse'] },
       devops: { level: 'Solid', items: ['Docker, Kubernetes & Helm', 'Kafka & microservices', 'CI/CD pipelines', 'OpenTelemetry, Prometheus & Grafana'] },
       data: { level: 'Solid', items: ['PostgreSQL', 'Redis', 'Elasticsearch', 'Qdrant'] },
-      frontend: { level: 'Functional', items: ['React & TypeScript', 'Admin dashboards', 'Map & route views', 'Canvas pixel art (this town)'] },
+      frontend: { level: 'Functional', items: ['React & TypeScript', 'Vue.js', 'Admin dashboards', 'Map & route views', 'Canvas pixel art (this town)'] },
     },
     competencies: [
-      'End-to-end delivery: Python APIs to React dashboards to Kubernetes',
+      'End-to-end delivery: Python, Java and Go APIs to React and Vue.js frontends to Kubernetes',
       'Reliability: idempotency, retries, rate limiting, sagas & outbox',
       'Event-driven systems with Kafka and OCPP webhooks',
       'Security: JWT & OIDC, role-based access control, mTLS, Vault',
       'Agentic AI with LangGraph, RAG and MCP, with a human in the loop',
       'Production ownership: deploys, monitoring and incident response',
     ],
-    badges: ['Python', 'Django', 'DRF', 'FastAPI', 'Flask', 'Kafka', 'PostgreSQL', 'Redis', 'Elasticsearch', 'Docker', 'Kubernetes', 'Helm', 'LangGraph', 'RAG', 'MCP', 'React', 'TypeScript'],
+    badges: ['Python', 'Django', 'DRF', 'FastAPI', 'Flask', 'Java', 'Spring Boot', 'Go', 'Kafka', 'PostgreSQL', 'Redis', 'Elasticsearch', 'Docker', 'Kubernetes', 'Helm', 'LangGraph', 'RAG', 'MCP', 'React', 'Vue.js', 'TypeScript'],
   },
 
   // Work history, newest first. Drives the CAREER HALL plaques, the RECRUITER
@@ -72,9 +72,10 @@ const portfolioData = {
       role: 'Software Engineer',
       company: 'Electrinn',
       period: 'Nov 2025 — Present',
-      summary: 'End-to-end features for an EV charging-station management platform: DRF APIs, React dashboards, Kubernetes.',
+      summary: 'End-to-end features for an EV charging-station management platform: Django and Go backends, React dashboards, Kubernetes.',
       highlights: [
         'Deliver features end to end, from Django REST Framework APIs to React and TypeScript admin dashboards, user screens and map views, through to deployment on Kubernetes.',
+        'Develop backend services in Go (Golang) alongside Python and Django.',
         'Made OCPP webhook processing idempotent, so duplicate or re-sent charger events are applied only once.',
         'Added retry handling and rate limiting to keep platform services stable under failures and traffic spikes.',
         'Designed multi-user access control with 4 operations (grant, revoke, drop, user removal) and a 5-step access-request lifecycle, enforced by JWT and role-based permission checks.',
@@ -98,10 +99,12 @@ const portfolioData = {
     },
     {
       role: 'Software Engineer',
-      company: 'Huawei · Petal Search',
+      company: 'Huawei',
       period: 'Jul 2022 — Nov 2024',
-      summary: 'Python and Flask APIs for the Petal Search box, with Elasticsearch and Redis.',
+      summary: 'Python and Flask APIs for Petal Search, a Java Spring Boot e-commerce project, and full-stack work with Django and Vue.js.',
       highlights: [
+        'Developed backend features for an e-commerce project with Java and Spring Boot.',
+        'Worked as a full-stack developer on other Huawei projects with Python, Django and Vue.js, taking on different roles.',
         "Built RESTful APIs with Python and Flask for the Petal Search box, part of Huawei's search engine.",
         'Adapted the search box for multiple countries, regions and languages.',
         'Wrote Elasticsearch indexing and query logic, and optimized search queries for lower latency.',
