@@ -7,7 +7,9 @@ export default defineConfig({
   // Target the GitHub Pages project site path to avoid 404s when the trailing slash is missing
   base: '/PortfolioPage/',
   build: {
-    // Two pages: the portfolio at / and the playable Portfolio Town at /game/
-    rollupOptions: { input: { main: 'index.html', game: 'game/index.html' } },
+    // The portfolio, one page per main project, and the playable Portfolio Town at /game/
+    rollupOptions: {
+      input: ['index.html', 'projects/finflow/index.html', 'projects/agentops/index.html', 'projects/nexus/index.html', 'game/index.html'],
+    },
   },
 });

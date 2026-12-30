@@ -10,6 +10,7 @@ export const jobs = [
     company: 'Electrinn',
     role: 'Software engineer',
     summary: 'A platform for managing EV charging stations.',
+    tech: 'Python, Django, Go, React, TypeScript, Docker, Kubernetes',
     points: [
       'Deliver features end to end: Django REST Framework APIs, React and TypeScript dashboards and map views, deployment on Kubernetes.',
       'Develop backend services in Go alongside Python and Django.',
@@ -23,6 +24,7 @@ export const jobs = [
     company: 'Üstünova Mühendislik ve ARGE',
     role: 'Software engineer',
     summary: 'Chargepick, a live route-planning app for electric cars.',
+    tech: 'Python, FastAPI, Django',
     points: [
       'Developed the backend with FastAPI and Django REST APIs for real-time routing.',
       'Created the algorithms that decide how often and how long to stop for charging, based on battery state of charge.',
@@ -34,6 +36,7 @@ export const jobs = [
     company: 'Huawei',
     role: 'Software engineer',
     summary: 'Petal Search, an e-commerce project and other full-stack projects.',
+    tech: 'Python, Flask, Django, Java, Spring Boot, Vue.js, Elasticsearch, Redis',
     points: [
       'Built the Python and Flask APIs behind the Petal Search box and adapted it for multiple countries and languages.',
       'Wrote Elasticsearch indexing and query logic, and added a Redis cache to speed up responses.',
@@ -47,53 +50,6 @@ export const jobs = [
 export const internships = [
   { period: 'Aug to Sep 2021', company: 'TaleWorlds Entertainment', text: 'Game developer intern. Developed games with C# and Unity in a team of four.' },
   { period: 'Jul to Aug 2020', company: 'Labris Networks', text: 'Software engineer intern. Web development with Python and Django.' },
-];
-
-const raw = 'https://raw.githubusercontent.com/CagilDisbudak';
-
-export const projects = [
-  {
-    name: 'FinFlow Engine',
-    what: 'A simulation of how a bank moves money, built as 9 Python services that talk over Kafka.',
-    points: [
-      'Every payment is posted to a double-entry ledger that the database itself refuses to edit or unbalance.',
-      'If a step fails halfway, the steps before it are compensated.',
-      'About 2,320 tests against real PostgreSQL and Kafka, plus 11 scripted failures. 16 ms p95 at 100 concurrent users.',
-    ],
-    tech: 'Python, FastAPI, Django, Kafka, PostgreSQL, Kubernetes',
-    href: `${github}/finflow-engine`,
-    image: `${raw}/finflow-engine/HEAD/docs/gifs/03-payment-lifecycle.gif`,
-    alt: 'FinFlow dashboard listing recent payments with their amounts and status',
-    size: [1000, 625],
-  },
-  {
-    name: 'AgentOps AI',
-    what: 'When a service breaks, an AI agent finds the cause and proposes a fix. A person decides whether to run it.',
-    points: [
-      'The agent can only read. It works from logs, metrics, past incidents and runbooks.',
-      'Fixes run through an MCP server, once, on an allowlisted service, with exactly the parameters that were approved.',
-      '10 Python services, about 450 tests, 91% coverage.',
-    ],
-    tech: 'LangGraph, LangChain, MCP, FastAPI, Kafka',
-    href: `${github}/agentops-ai`,
-    image: `${raw}/agentops-ai/HEAD/docs/images/readme/incident-decision.png`,
-    alt: 'AgentOps incident page where the AI proposes restarting a service and waits for Approve or Reject',
-    size: [2880, 1800],
-  },
-  {
-    name: 'Nexus AI Platform',
-    what: 'A self-hosted platform where teams run AI agents on their own documents and tools.',
-    points: [
-      'Agents save their progress in PostgreSQL, so a crashed run resumes where it stopped.',
-      '8 retrieval strategies with cited answers, compared using retrieval metrics.',
-      'One gateway for all models with fallbacks, rate limits and token budgets. Writes to outside systems need human approval.',
-    ],
-    tech: 'LangGraph, LiteLLM, MCP, Django, FastAPI, Qdrant',
-    href: `${github}/nexus-ai-platform`,
-    image: `${raw}/nexus-ai-platform/HEAD/docs/assets/screenshots/02-overview.png`,
-    alt: 'Nexus AI workspace overview with a live diagram of agents, workflows and the model gateway',
-    size: [1440, 900],
-  },
 ];
 
 export const moreProjects = [
