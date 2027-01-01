@@ -12,14 +12,14 @@ const place = (from: number, to: number) =>
 export default function Timeline() {
   const years = Array.from({ length: end - start }, (_, i) => start + i);
   return (
-    <div className="timeline" role="group" aria-label="Career timeline, 2017 to now">
+    <div className="timeline" role="group" aria-label="Career timeline, 2017 to 2026">
       <div className="lane">
         <a className="bar is-study" href="#education" style={place(2017.5, 2022.5)}>
           <strong>Çankaya University</strong>
           <span>B.Sc. in Computer Engineering</span>
         </a>
         {[...jobs].reverse().map((j) => (
-          <a key={j.id} className={j.to === end ? 'bar is-now' : 'bar'} href={`#${j.id}`} style={place(j.from, j.to)}>
+          <a key={j.id} className="bar" href={`#${j.id}`} style={place(j.from, j.to)}>
             <strong>{j.short}</strong>
             <span>{j.length}</span>
           </a>

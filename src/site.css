@@ -84,12 +84,10 @@ h3 { font-size: 1.3rem; }
 .bar, .tick { position: absolute; left: calc(var(--from) * 100%); width: calc(var(--span) * 100%); text-decoration: none; }
 .bar { display: flex; flex-direction: column; justify-content: center; height: 4.4rem; padding-inline: 0.9rem; border-right: 3px solid var(--navy); border-radius: 8px; background: #3a5097; line-height: 1.35; white-space: nowrap; transition: background-color 0.15s; }
 .bar:hover { background: #4760ae; }
+@media (max-width: 1040px) { .bar { padding-inline: 0.6rem; } }
 .bar span { font-size: 0.875rem; color: #dbe3fb; }
 .bar.is-study { background: #22356a; }
 .bar.is-study:hover { background: #2b417f; }
-.hero .bar.is-now { border-right: 0; border-radius: 8px 0 0 8px; background: #fff; color: var(--navy); }
-.hero .bar.is-now:hover { background: var(--ice); }
-.bar.is-now span { color: #35405e; }
 .tick { height: 2.1rem; border-radius: 4px; background: #6f88d6; }
 .tick:hover { text-decoration: underline; }
 .tick span { position: absolute; left: calc(100% + 0.5rem); padding-inline: 0.2rem; background: var(--navy); font-size: 0.95rem; line-height: 2.1rem; white-space: nowrap; }

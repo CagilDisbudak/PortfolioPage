@@ -46,7 +46,7 @@ export default function Home() {
               </p>
             </div>
             <dl className="glance">
-              <div><dt>Now</dt><dd>Electrinn, EV charging</dd></div>
+              <div><dt>Most recently</dt><dd>Electrinn, EV charging</dd></div>
               <div><dt>Experience</dt><dd>4+ years in production</dd></div>
               <div><dt>Based in</dt><dd>Ankara, Türkiye</dd></div>
               <div><dt>Languages</dt><dd>Turkish, English (C1)</dd></div>

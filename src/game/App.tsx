@@ -71,17 +71,17 @@ const portfolioData = {
     {
       role: 'Software Engineer',
       company: 'Electrinn',
-      period: 'Nov 2025 — Present',
+      period: 'Nov 2025 — Dec 2026',
       summary: 'End-to-end features for an EV charging-station management platform: Django and Go backends, React dashboards, Kubernetes.',
       highlights: [
-        'Deliver features end to end, from Django REST Framework APIs to React and TypeScript admin dashboards, user screens and map views, through to deployment on Kubernetes.',
-        'Develop backend services in Go (Golang) alongside Python and Django.',
+        'Delivered features end to end, from Django REST Framework APIs to React and TypeScript admin dashboards, user screens and map views, through to deployment on Kubernetes.',
+        'Developed backend services in Go (Golang) alongside Python and Django.',
         'Made OCPP webhook processing idempotent, so duplicate or re-sent charger events are applied only once.',
         'Added retry handling and rate limiting to keep platform services stable under failures and traffic spikes.',
         'Designed multi-user access control with 4 operations (grant, revoke, drop, user removal) and a 5-step access-request lifecycle, enforced by JWT and role-based permission checks.',
         'Implemented station ownership and claiming with ownership validation, plus station status and user-session services.',
-        'Own production services: containerize with Docker, deploy releases on Kubernetes and handle incidents.',
-        'Use Claude Code daily to generate code and tests, reviewing AI output before it is merged.',
+        'Owned production services: containerized with Docker, deployed releases on Kubernetes and handled incidents.',
+        'Used Claude Code daily to generate code and tests, reviewing AI output before it was merged.',
       ],
       color: '#22c55e',
     },
@@ -2468,7 +2468,7 @@ function buildDialogues(): Record<string, () => DialogueSpec> {
         speaker: 'RECRUITER',
         pages: flatten([
           'Psst... looking for the work history?',
-          `Right now: ${cur.role} at ${cur.company} (${cur.period}). ${cur.summary}`,
+          `Most recent role: ${cur.role} at ${cur.company} (${cur.period}). ${cur.summary}`,
           `Every role has its own plaque in the CAREER HALL, east end of town. The full CV is in the BACKPACK, or write to ${d.contact.email}.`,
         ]),
       };
