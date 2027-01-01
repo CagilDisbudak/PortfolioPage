@@ -119,7 +119,7 @@ export default function Home() {
                 </div>
                 <p className="links">
                   {p.live && <a href={p.live}>{p.liveLabel}</a>}
-                  <a href={p.code}>Code<span className="sr"> for {p.name}</span></a>
+                  {p.code && <a href={p.code}>Code<span className="sr"> for {p.name}</span></a>}
                 </p>
               </li>
             ))}

@@ -68,6 +68,7 @@ export const internships = [
 ];
 
 export const moreProjects = [
+  { name: 'Başkent Kaos', text: 'An open-world multiplayer game in the browser, set on a real map of Ankara, with cars, races and arena matches. Made in a team of three. The server sleeps when nobody is playing, so the first load can take a minute.', tech: 'TypeScript, Babylon.js, Rapier physics, Colyseus, Docker', live: 'https://baskent-kaos.onrender.com/', liveLabel: 'Play Başkent Kaos' },
   { name: 'DragMate', text: 'Chess and backgammon, against other people or the computer.', tech: 'React, TypeScript, dnd-kit', live: 'https://cagildisbudak.github.io/DragMate/', liveLabel: 'Play DragMate', code: `${github}/DragMate` },
   { name: 'Portfolio Town', text: 'My previous portfolio: a pixel-art role-playing game with every sprite drawn in code.', tech: 'React, TypeScript, Canvas, Web Audio', live: `${import.meta.env.BASE_URL}game/`, liveLabel: 'Play the game', code: `${github}/PortfolioPage` },
   { name: 'BookSwap', text: 'Swap or donate books, with requests, approvals and chat.', tech: 'Django, React, Docker', code: `${github}/BookSwap` },
